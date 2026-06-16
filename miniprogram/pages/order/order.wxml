@@ -1,0 +1,39 @@
+<!--order.wxml - 点菜流程-->
+<view class="container">
+  <view class="header">
+    <text class="title">点菜</text>
+    <text class="subtitle">快速点餐流程</text>
+  </view>
+
+  <!-- 筛选区域 -->
+  <view class="filter-section rounded-2xl shadow-card">
+    <text class="filter-title">筛选条件</text>
+    <view class="filter-tags">
+      <text class="filter-tag rounded-full active">全部</text>
+      <text class="filter-tag rounded-full">易烹饪</text>
+      <text class="filter-tag rounded-full">招牌菜</text>
+      <text class="filter-tag rounded-full">素食</text>
+    </view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <view class="dish-item rounded-2xl shadow-card" wx:for="{{dishes}}" wx:key="_id">
+      <image class="dish-image" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+      <view class="dish-info">
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-desc">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="action-btn rounded-full" bindtap="randomAdd">
+      <text>🎲 随机加菜</text>
+    </view>
+    <view class="action-btn rounded-full" bindtap="manualAdd">
+      <text>✏️ 临时加菜</text>
+    </view>
+  </view>
+</view>

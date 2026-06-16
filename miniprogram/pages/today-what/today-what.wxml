@@ -1,0 +1,20 @@
+<!--today-what.wxml - 今天吃什么-->
+<view class="container">
+  <!-- 大尺寸圆形卡片 -->
+  <view class="dish-card rounded-3xl shadow-card">
+    <image class="dish-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+    <view class="dish-info">
+      <text class="dish-name">{{currentDish.name || '加载中...'}}</text>
+      <text class="dish-desc">{{currentDish.description}}</text>
+      <view class="dish-tags">
+        <text class="tag rounded-full" wx:for="{{currentDish.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 换一个灵感按钮 -->
+  <view class="refresh-btn rounded-full" bindtap="refreshDish">
+    <text class="refresh-icon">🔄</text>
+    <text class="refresh-text">换一个灵感</text>
+  </view>
+</view>

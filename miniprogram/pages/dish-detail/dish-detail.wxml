@@ -1,0 +1,37 @@
+<!--dish-detail.wxml - 菜品详情-->
+<view class="container">
+  <!-- 菜品图片 -->
+  <view class="dish-image-wrapper">
+    <image class="dish-image" src="{{dish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 菜品信息 -->
+  <view class="dish-info">
+    <text class="dish-name">{{dish.name || '加载中...'}}</text>
+    <text class="dish-desc">{{dish.description}}</text>
+    <view class="dish-tags">
+      <text class="tag rounded-full" wx:for="{{dish.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    </view>
+  </view>
+
+  <!-- 烹饪步骤 -->
+  <view class="section" wx:if="{{dish.steps && dish.steps.length > 0}}">
+    <text class="section-title">烹饪步骤</text>
+    <view class="steps-list">
+      <view class="step-item" wx:for="{{dish.steps}}" wx:key="step_num">
+        <view class="step-num rounded-full">{{item.step_num}}</view>
+        <view class="step-content">
+          <text class="step-text">{{item.text}}</text>
+          <image class="step-image" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="action-btn collect-btn rounded-full" bindtap="toggleCollect">
+      <text>{{isCollected ? '❤️ 已收藏' : '🤍 收藏'}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,73 @@
+/* app.wxss - Saffron Hearth 基础样式 */
+
+/* 全局变量 */
+page {
+  --primary: #FF9800;
+  --primary-dark: #914700;
+  --bg: #FBFAF8;
+  --panel: #FFFFFF;
+  --ink: #2E2F2F;
+  --muted: #5B5C5B;
+  --faint: #ADADAC;
+  --line: #E8E8E7;
+
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* 圆角样式 */
+.rounded-full { border-radius: 999px; }
+.rounded-3xl { border-radius: 48rpx; }
+.rounded-2xl { border-radius: 32rpx; }
+.rounded-xl { border-radius: 24rpx; }
+.rounded-lg { border-radius: 16rpx; }
+.rounded { border-radius: 8rpx; }
+
+/* 毛玻璃效果 */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-dark {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* 主色调 */
+.primary { color: var(--primary); }
+.primary-bg { background-color: var(--primary); }
+.primary-border { border-color: var(--primary); }
+
+/* 文本颜色 */
+.text-ink { color: var(--ink); }
+.text-muted { color: var(--muted); }
+.text-faint { color: var(--faint); }
+.text-white { color: #FFFFFF; }
+
+/* 背景色 */
+.bg-page { background-color: var(--bg); }
+.bg-panel { background-color: var(--panel); }
+
+/* 阴影 */
+.shadow-card {
+  box-shadow: 0 2rpx 4rpx rgba(145, 71, 0, 0.04),
+              0 16rpx 48rpx rgba(145, 71, 0, 0.06);
+}
+
+.shadow-elevated {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08),
+              0 24rpx 48rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 无价格化标记 - 隐藏所有价格相关元素 */
+.price,
+[data-price],
+.wx-price {
+  display: none !important;
+}

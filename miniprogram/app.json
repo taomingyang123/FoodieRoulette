@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/today-what/today-what",
+    "pages/order/order",
+    "pages/dish-detail/dish-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9800",
+    "navigationBarTitleText": "Gourmet Atelier",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FBFAF8"
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true,
+  "style": "v2"
+}
