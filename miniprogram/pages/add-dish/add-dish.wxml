@@ -1,5 +1,5 @@
 <!--add-dish.wxml - 新增菜品详情-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- Header 区域（模糊背景） -->
   <view class="header-section">
     <image class="header-bg" src="{{formData.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>

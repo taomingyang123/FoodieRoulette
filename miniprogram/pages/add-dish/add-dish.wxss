@@ -3,7 +3,7 @@
 /* 页面容器 */
 .page-container {
   min-height: 100vh;
-  background: #FFFFFF;
+  background: var(--panel);
   padding-bottom: 160rpx;
 }
 
@@ -101,7 +101,7 @@
 .upload-area {
   width: 100%;
   min-height: 448rpx;
-  background: #FFFFFF;
+  background: var(--panel);
   border: 4rpx dashed rgba(173, 173, 172, 0.3);
   border-radius: 32rpx;
   overflow: hidden;
@@ -176,7 +176,7 @@
 }
 
 .optional-badge {
-  background: #e2e2e1;
+  background: var(--tag-bg);
   border-radius: 32rpx;
   padding: 4rpx 16rpx;
 }
@@ -184,13 +184,13 @@
 .optional-text {
   font-size: 20rpx;
   font-weight: 500;
-  color: #767776;
+  color: var(--muted);
   letter-spacing: 1rpx;
   text-transform: uppercase;
 }
 
 .form-input {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 96rpx;
   padding: 36rpx 32rpx;
 }
@@ -203,7 +203,7 @@
 }
 
 .form-textarea {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 96rpx;
   padding: 32rpx 32rpx;
   min-height: 128rpx;
@@ -227,7 +227,7 @@
 .tag-item {
   padding: 16rpx 32rpx;
   border-radius: 9999px;
-  background: #e2e2e1;
+  background: var(--tag-bg);
 }
 
 .tag-item--active {
@@ -241,7 +241,7 @@
 }
 
 .tag-item--active .tag-text {
-  color: #614100;
+  color: var(--amber);
 }
 
 .tag-add {
@@ -261,7 +261,7 @@
 
 /* 步骤图上传 */
 .step-upload {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border: 2rpx dashed rgba(173, 173, 172, 0.5);
   border-radius: 96rpx;
   display: flex;
@@ -279,7 +279,7 @@
 .step-upload-text {
   font-size: 24rpx;
   font-weight: 500;
-  color: #767776;
+  color: var(--muted);
 }
 
 /* ============ 提交按钮 ============ */
@@ -347,7 +347,7 @@
 .nav-label {
   font-size: 20rpx;
   font-weight: 700;
-  color: #767776;
+  color: var(--muted);
   letter-spacing: 2rpx;
   text-transform: uppercase;
 }

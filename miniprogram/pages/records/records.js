@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // records.js - 点菜记录
 Page({
   data: {
@@ -8,6 +9,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadRecords()
   },
 

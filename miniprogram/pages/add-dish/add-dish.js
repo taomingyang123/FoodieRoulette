@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // add-dish.js - 新增菜品详情
 Page({
   data: {

@@ -1,5 +1,5 @@
 <!--today-what.wxml - 今天吃什么-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- 大气背景 -->
   <view class="atmosphere">
     <view class="atmo-gradient"></view>

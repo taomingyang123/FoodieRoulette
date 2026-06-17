@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // dish-detail.js - 菜品详情
 Page({
   data: {

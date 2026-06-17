@@ -1,5 +1,5 @@
 <!--organization.wxml - 我的组织-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- 顶部导航 -->
   <view class="top-nav">
     <view class="nav-back" bindtap="goBack">

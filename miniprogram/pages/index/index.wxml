@@ -1,5 +1,5 @@
 <!--index.wxml - 美食决策首页-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <view class="main-content">
     <!-- Hero Section -->
     <view class="hero-section">

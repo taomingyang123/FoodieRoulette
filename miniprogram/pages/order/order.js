@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // order.js - 点菜流程
 Page({
   data: {
@@ -16,6 +17,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadDishes()
   },
 

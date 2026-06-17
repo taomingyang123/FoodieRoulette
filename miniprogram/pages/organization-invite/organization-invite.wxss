@@ -2,7 +2,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
 }
 
 /* 顶部导航 */
@@ -131,7 +131,7 @@
   width: 64rpx;
   height: 64rpx;
   border-radius: 9999px;
-  background: #e8e8e7;
+  background: var(--tag-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -184,7 +184,7 @@
 .leave-btn-text {
   font-size: 30rpx;
   font-weight: 500;
-  color: #b02500;
+  color: var(--danger);
 }
 
 /* 删除组织 */
@@ -200,5 +200,5 @@
 .delete-btn-text {
   font-size: 30rpx;
   font-weight: 500;
-  color: #b02500;
+  color: var(--danger);
 }

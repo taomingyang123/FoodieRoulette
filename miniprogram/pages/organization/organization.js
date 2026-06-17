@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // organization.js - 我的组织
 Page({
   data: {
@@ -7,6 +8,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadOrgList()
   },
 

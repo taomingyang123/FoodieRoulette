@@ -2,7 +2,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
 }
 
 /* 顶部导航 */
@@ -75,7 +75,7 @@
 }
 
 .form-input {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 96rpx;
   padding: 28rpx 32rpx;
 }
@@ -88,7 +88,7 @@
 }
 
 .form-textarea {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 32rpx;
   padding: 24rpx 32rpx;
   min-height: 160rpx;

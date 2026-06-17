@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // diary.js - 美食日记列表
 Page({
   data: {
@@ -8,6 +9,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadDiaries()
   },
 

@@ -2,7 +2,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
   padding-bottom: 160rpx;
 }
 
@@ -207,7 +207,7 @@
 }
 
 .nav-label--active {
-  color: #614100;
+  color: var(--amber);
 }
 
 .nav-pill {

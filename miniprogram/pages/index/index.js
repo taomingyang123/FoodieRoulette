@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // index.js - 美食决策首页
 const app = getApp()
 
@@ -7,6 +8,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadRecommendations()
   },
 

@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // today-what.js - 今天吃什么
 Page({
   data: {
@@ -7,6 +8,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.getRandomDish()
   },
 

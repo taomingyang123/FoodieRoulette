@@ -2,7 +2,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
 }
 
 /* 顶部导航 */
@@ -58,7 +58,7 @@
 .upload-area {
   width: 100%;
   height: 400rpx;
-  background: #FFFFFF;
+  background: var(--panel);
   border: 4rpx dashed rgba(173, 173, 172, 0.3);
   border-radius: 32rpx;
   overflow: hidden;
@@ -129,7 +129,7 @@
 .meal-type {
   padding: 16rpx 32rpx;
   border-radius: 9999px;
-  background: #e8e8e7;
+  background: var(--tag-bg);
   font-size: 28rpx;
   font-weight: 500;
   color: var(--ink);
@@ -137,12 +137,12 @@
 
 .meal-type--active {
   background: var(--gold);
-  color: #614100;
+  color: var(--amber);
 }
 
 /* 文本域 */
 .form-textarea {
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 32rpx;
   padding: 32rpx;
   min-height: 200rpx;

@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // organization-invite.js - 组织详情/邀请
 Page({
   data: {

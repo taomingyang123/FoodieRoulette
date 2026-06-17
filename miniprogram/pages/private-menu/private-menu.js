@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // private-menu.js - 个人中心
 Page({
   data: {
@@ -9,6 +10,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadUserInfo()
   },
 
@@ -66,10 +68,7 @@ Page({
 
   // 跳转到设置
   goToSettings: function () {
-    wx.showToast({
-      title: '设置页面开发中',
-      icon: 'none'
-    })
+    wx.navigateTo({ url: '/pages/settings/settings' })
   },
 
   // 退出登录

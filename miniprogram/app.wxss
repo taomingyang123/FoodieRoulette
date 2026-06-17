@@ -14,6 +14,11 @@ page {
   --muted: #5B5C5B;
   --faint: #ADADAC;
   --line: #E8E8E7;
+  --input-bg: #f1f1f0;
+  --card-bg: #FFFFFF;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --tag-bg: #e8e8e7;
+  --danger: #b02500;
 
   background-color: var(--bg);
   color: var(--ink);
@@ -81,6 +86,123 @@ page {
 /* 柔和阴影 - 匹配 Figma 设计 */
 .shadow-soft {
   box-shadow: 0 16rpx 64rpx rgba(46, 47, 47, 0.06);
+}
+
+/* ============ 深色模式 ============ */
+.page-container.dark-mode {
+  --primary: #FF9800;
+  --primary-dark: #c97400;
+  --amber: #c97400;
+  --accent: #f97f06;
+  --gold: #b8923a;
+  --surface: rgba(40, 40, 40, 0.6);
+  --bg: #1a1a1a;
+  --panel: #2a2a2a;
+  --ink: #f0f0f0;
+  --muted: #a0a0a0;
+  --faint: #666666;
+  --line: #3a3a3a;
+  --input-bg: #333333;
+  --card-bg: #2a2a2a;
+  --nav-bg: rgba(30, 30, 30, 0.85);
+  --tag-bg: #3a3a3a;
+  --danger: #e57373;
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+}
+
+.page-container.dark-mode .glass-card {
+  background: rgba(40, 40, 40, 0.7);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.page-container.dark-mode .shadow-soft {
+  box-shadow: 0 16rpx 64rpx rgba(0, 0, 0, 0.3);
+}
+
+.page-container.dark-mode .top-nav {
+  background: rgba(26, 26, 26, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.page-container.dark-mode .bottom-nav {
+  background: var(--nav-bg);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -16rpx 64rpx rgba(0, 0, 0, 0.3);
+}
+
+.page-container.dark-mode .bottom-submit {
+  background: rgba(26, 26, 26, 0.85);
+}
+
+.page-container.dark-mode .search-bar {
+  background: rgba(40, 40, 40, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.page-container.dark-mode .menu-item {
+  background: rgba(40, 40, 40, 0.6);
+}
+
+.page-container.dark-mode .menu-item:active {
+  background: rgba(50, 50, 50, 0.8);
+}
+
+.page-container.dark-mode .filter-tag {
+  background: rgba(40, 40, 40, 0.6);
+  color: var(--ink);
+}
+
+.page-container.dark-mode .filter-tag--active {
+  background: var(--gold);
+  color: #1a1a1a;
+}
+
+.page-container.dark-mode .fav-btn {
+  background: rgba(40, 40, 40, 0.8);
+}
+
+.page-container.dark-mode .upload-area {
+  background: var(--panel);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.page-container.dark-mode .form-input,
+.page-container.dark-mode .form-textarea {
+  background: var(--input-bg);
+  color: var(--ink);
+}
+
+.page-container.dark-mode .temp-input,
+.page-container.dark-mode .temp-textarea {
+  background: var(--input-bg);
+  color: var(--ink);
+}
+
+.page-container.dark-mode .meal-type {
+  background: var(--tag-bg);
+  color: var(--ink);
+}
+
+.page-container.dark-mode .meal-type--active {
+  background: var(--gold);
+  color: #1a1a1a;
+}
+
+.page-container.dark-mode .dish-item {
+  background: rgba(40, 40, 40, 0.5);
+}
+
+.page-container.dark-mode .card-tag {
+  background: var(--tag-bg);
+}
+
+.page-container.dark-mode .member-avatar {
+  background: var(--tag-bg);
+}
+
+.page-container.dark-mode .back-btn {
+  background: rgba(40, 40, 40, 0.8);
 }
 
 /* 无价格化标记 - 隐藏所有价格相关元素 */

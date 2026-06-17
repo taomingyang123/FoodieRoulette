@@ -1,5 +1,5 @@
 <!--private-menu.wxml - 个人中心-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- 主内容 -->
   <view class="main-content">
     <!-- 用户头像卡片 -->

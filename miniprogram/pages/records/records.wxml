@@ -1,5 +1,5 @@
 <!--records.wxml - 点菜记录-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- Header -->
   <view class="header-section">
     <text class="header-title">点菜记录</text>

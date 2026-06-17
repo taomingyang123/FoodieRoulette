@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // diary-add.js - 新增美食日记
 Page({
   data: {

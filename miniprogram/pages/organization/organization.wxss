@@ -2,7 +2,7 @@
 
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
   padding-bottom: 160rpx;
 }
 
@@ -76,7 +76,7 @@
 
 .join-input {
   flex: 1;
-  background: #f1f1f0;
+  background: var(--input-bg);
   border-radius: 32rpx;
   padding: 20rpx 32rpx;
 }

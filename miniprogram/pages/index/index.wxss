@@ -3,7 +3,7 @@
 /* 页面容器 */
 .page-container {
   min-height: 100vh;
-  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  background: var(--bg);
   position: relative;
   padding-bottom: 160rpx;
 }
@@ -344,5 +344,5 @@
 }
 
 .nav-label--active {
-  color: #614100;
+  color: var(--amber);
 }

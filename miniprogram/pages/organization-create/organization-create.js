@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // organization-create.js - 创建组织
 Page({
   data: {

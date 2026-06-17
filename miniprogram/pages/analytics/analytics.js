@@ -1,3 +1,4 @@
+const { initPageTheme } = require("../../utils/theme")
 // analytics.js - 数据分析
 Page({
   data: {
@@ -6,6 +7,7 @@ Page({
   },
 
   onLoad: function () {
+    initPageTheme(this)
     this.loadProfile()
   },
 

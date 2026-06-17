@@ -1,5 +1,5 @@
 <!--diary.wxml - 美食日记列表-->
-<view class="page-container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- Header -->
   <view class="header-section">
     <text class="header-title">美食日记</text>

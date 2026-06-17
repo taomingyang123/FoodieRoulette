@@ -12,7 +12,8 @@
     "pages/analytics/analytics",
     "pages/organization/organization",
     "pages/organization-create/organization-create",
-    "pages/organization-invite/organization-invite"
+    "pages/organization-invite/organization-invite",
+    "pages/settings/settings"
   ],
   "window": {
     "backgroundTextStyle": "light",
