@@ -16,3 +16,6 @@
 - **2026-06-16**：[260616-16-project-init.md](memory/260616-16-project-init.md) | 基于 init.md 完成项目初始化，确认微信小程序 + 云开发技术选型，设计 8 个核心数据库集合。
 - **2026-06-16**：[260616-17-database-init.md](memory/260616-17-database-init.md) | 云数据库集合初始化，创建 initDatabase 云函数，自动创建 8 个核心集合。
 - **2026-06-16**：[260616-18-dev-session.md](memory/260616-18-dev-session.md) | 开发会话：memory 自检、F01 完成、F02 首页 UI 实现。
+- **2026-06-17**：[260617-01-homepage-redesign.md](memory/260617-01-homepage-redesign.md) | Figma 设计稿全面对齐：首页、今天吃什么、点菜、新增菜品、私人菜单 5 个页面重构 + F07 私人菜单功能实现（收藏云函数 + 收藏页面）+ ROADMAP.html 修复。Phase 1 MVP 全部完成。
+- **2026-06-17**：[260617-02-phase2-content.md](memory/260617-02-phase2-content.md) | Phase 2 完成 + 个人中心 Figma 对齐：美食日记/点菜记录/数据分析（云函数 + 页面）+ 个人中心重构（头像卡片 + 分组菜单）+ 首页底部导航扩展为 4 项。Phase 2 全部完成。
+- **2026-06-17**：[260617-03-phase3-social.md](memory/260617-03-phase3-social.md) | Phase 3 社交与组织：manageOrganizations + manageMembers 云函数、组织管理页面（列表/创建/邀请/详情）、邀请码加入机制。Phase 3 全部完成。

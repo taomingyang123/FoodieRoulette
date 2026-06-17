@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gourmet Atelier · 项目路线图与进度看板</title>
-<!--
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Gourmet Atelier · 项目路线图与进度看板</title>
+        <!--
   ════════════════════════════════════════════════════════════════════════
   Gourmet Atelier 进度看板 —— 重新进入项目时一眼看清「主路线 + 当前位置 + 每次大更新」
   来源：init.md 产品需求文档
@@ -22,456 +22,1115 @@
   本页 todo/gate 只是给人看的摘要，与 TASKS.md 矛盾时以 TASKS.md 为准，并回头修正本页。
   ════════════════════════════════════════════════════════════════════════
 -->
-<style>
-  :root{
-    --bg:#fbfaf8; --panel:#ffffff; --ink:#2e2f2f; --muted:#5b5c5b; --faint:#adadac;
-    --line:#e8e8e7; --primary:#FF9800; --primary-2:#914700;
-    --done:#10b981; --current:#f59e0b; --todo:#94a3b8; --blocked:#a855f7; --deferred:#64748b;
-    --shadow:0 1px 2px rgba(145,71,0,.04),0 8px 24px rgba(145,71,0,.06);
-    --radius:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",
-      "Hiragino Sans GB",system-ui,sans-serif;
-    background:radial-gradient(1200px 600px at 80% -200px,#fff5e6 0%,transparent 60%),var(--bg);
-    color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
-    padding-bottom:80px;
-  }
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+        <style>
+            :root {
+                --bg: #fbfaf8;
+                --panel: #ffffff;
+                --ink: #2e2f2f;
+                --muted: #5b5c5b;
+                --faint: #adadac;
+                --line: #e8e8e7;
+                --primary: #ff9800;
+                --primary-2: #914700;
+                --done: #10b981;
+                --current: #f59e0b;
+                --todo: #94a3b8;
+                --blocked: #a855f7;
+                --deferred: #64748b;
+                --shadow: 0 1px 2px rgba(145, 71, 0, 0.04), 0 8px 24px rgba(145, 71, 0, 0.06);
+                --radius: 20px;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+                background: radial-gradient(1200px 600px at 80% -200px, #fff5e6 0%, transparent 60%), var(--bg);
+                color: var(--ink);
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                padding-bottom: 80px;
+            }
+            a {
+                color: inherit;
+            }
+            .wrap {
+                max-width: 1120px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
 
-  /* ── sticky top nav ── */
-  header.top{
-    position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(10px);
-    background:rgba(251,250,248,.82);border-bottom:1px solid var(--line);
-  }
-  .top-inner{display:flex;align-items:center;gap:18px;height:60px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:16px;white-space:nowrap}
-  .brand .dot{width:11px;height:11px;border-radius:50%;
-    background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 0 0 4px rgba(255,152,0,.14)}
-  .brand small{font-weight:600;color:var(--muted);font-size:12px}
-  nav.sections{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-  nav.sections a{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:9px;font-weight:600;transition:.15s}
-  nav.sections a:hover{color:var(--ink);background:rgba(255,152,0,.08)}
+            /* ── sticky top nav ── */
+            header.top {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                backdrop-filter: saturate(160%) blur(10px);
+                background: rgba(251, 250, 248, 0.82);
+                border-bottom: 1px solid var(--line);
+            }
+            .top-inner {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                height: 60px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                font-weight: 800;
+                font-size: 16px;
+                white-space: nowrap;
+            }
+            .brand .dot {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, var(--primary), var(--primary-2));
+                box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.14);
+            }
+            .brand small {
+                font-weight: 600;
+                color: var(--muted);
+                font-size: 12px;
+            }
+            nav.sections {
+                display: flex;
+                gap: 4px;
+                margin-left: auto;
+                flex-wrap: wrap;
+            }
+            nav.sections a {
+                font-size: 13px;
+                color: var(--muted);
+                text-decoration: none;
+                padding: 6px 11px;
+                border-radius: 9px;
+                font-weight: 600;
+                transition: 0.15s;
+            }
+            nav.sections a:hover {
+                color: var(--ink);
+                background: rgba(255, 152, 0, 0.08);
+            }
 
-  /* ── hero ── */
-  .hero{padding:46px 0 8px}
-  .hero h1{font-size:30px;font-weight:850;letter-spacing:-.5px}
-  .hero .stamp{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--primary-2);
-    background:rgba(255,152,0,.1);border:1px solid rgba(255,152,0,.2);padding:5px 11px;border-radius:999px;margin-bottom:14px}
-  .hero p.lead{margin-top:12px;color:var(--muted);font-size:15.5px;max-width:760px}
-  .hero p.lead b{color:var(--ink)}
+            /* ── hero ── */
+            .hero {
+                padding: 46px 0 8px;
+            }
+            .hero h1 {
+                font-size: 30px;
+                font-weight: 850;
+                letter-spacing: -0.5px;
+            }
+            .hero .stamp {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--primary-2);
+                background: rgba(255, 152, 0, 0.1);
+                border: 1px solid rgba(255, 152, 0, 0.2);
+                padding: 5px 11px;
+                border-radius: 999px;
+                margin-bottom: 14px;
+            }
+            .hero p.lead {
+                margin-top: 12px;
+                color: var(--muted);
+                font-size: 15.5px;
+                max-width: 760px;
+            }
+            .hero p.lead b {
+                color: var(--ink);
+            }
 
-  /* current-position card */
-  .nowcard{
-    margin-top:26px;display:grid;grid-template-columns:1.4fr 1fr;gap:0;
-    background:linear-gradient(120deg,#914700 0%,#e67400 55%,#FF9800 120%);
-    color:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(145,71,0,.2);
-  }
-  .nowcard .l{padding:24px 26px}
-  .nowcard .tag{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe6cc;display:flex;align-items:center;gap:8px}
-  .nowcard .tag .pulse{width:9px;height:9px;border-radius:50%;background:#ffffff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-  .nowcard h2{font-size:21px;margin-top:10px;font-weight:800}
-  .nowcard p{color:#ffe6cc;font-size:13.5px;margin-top:8px}
-  .nowcard .r{padding:24px 26px;background:rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:center}
-  .ring-row{display:flex;align-items:center;gap:18px}
-  .ring{position:relative;width:96px;height:96px;flex:none}
-  .ring svg{transform:rotate(-90deg)}
-  .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .ring .pct b{font-size:22px;font-weight:850;line-height:1}
-  .ring .pct span{font-size:10px;color:#ffe6cc;margin-top:2px}
-  .mini-legend{font-size:12px;color:#ffe6cc}
-  .mini-legend div{display:flex;align-items:center;gap:7px;margin:3px 0}
-  .mini-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+            /* current-position card */
+            .nowcard {
+                margin-top: 26px;
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 0;
+                background: linear-gradient(120deg, #914700 0%, #e67400 55%, #ff9800 120%);
+                color: #fff;
+                border-radius: var(--radius);
+                overflow: hidden;
+                box-shadow: 0 18px 50px rgba(145, 71, 0, 0.2);
+            }
+            .nowcard .l {
+                padding: 24px 26px;
+            }
+            .nowcard .tag {
+                font-size: 11.5px;
+                font-weight: 800;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #ffe6cc;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .nowcard .tag .pulse {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #ffffff;
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+                animation: pulse 1.8s infinite;
+            }
+            @keyframes pulse {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+                }
+                70% {
+                    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+                }
+            }
+            .nowcard h2 {
+                font-size: 21px;
+                margin-top: 10px;
+                font-weight: 800;
+            }
+            .nowcard p {
+                color: #ffe6cc;
+                font-size: 13.5px;
+                margin-top: 8px;
+            }
+            .nowcard .r {
+                padding: 24px 26px;
+                background: rgba(255, 255, 255, 0.07);
+                border-left: 1px solid rgba(255, 255, 255, 0.12);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .ring-row {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+            .ring {
+                position: relative;
+                width: 96px;
+                height: 96px;
+                flex: none;
+            }
+            .ring svg {
+                transform: rotate(-90deg);
+            }
+            .ring .pct {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            .ring .pct b {
+                font-size: 22px;
+                font-weight: 850;
+                line-height: 1;
+            }
+            .ring .pct span {
+                font-size: 10px;
+                color: #ffe6cc;
+                margin-top: 2px;
+            }
+            .mini-legend {
+                font-size: 12px;
+                color: #ffe6cc;
+            }
+            .mini-legend div {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                margin: 3px 0;
+            }
+            .mini-legend i {
+                width: 9px;
+                height: 9px;
+                border-radius: 3px;
+                display: inline-block;
+            }
 
-  /* ── generic section ── */
-  section{padding:42px 0 6px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
-  .sec-head h3{font-size:20px;font-weight:800}
-  .sec-head .k{font-size:12px;font-weight:800;color:var(--primary-2);background:rgba(255,152,0,.1);padding:3px 9px;border-radius:7px}
-  .sec-head p{color:var(--muted);font-size:13.5px;margin-left:auto;text-align:right;max-width:440px}
+            /* ── generic section ── */
+            section {
+                padding: 42px 0 6px;
+            }
+            .sec-head {
+                display: flex;
+                align-items: baseline;
+                gap: 12px;
+                margin-bottom: 18px;
+            }
+            .sec-head h3 {
+                font-size: 20px;
+                font-weight: 800;
+            }
+            .sec-head .k {
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--primary-2);
+                background: rgba(255, 152, 0, 0.1);
+                padding: 3px 9px;
+                border-radius: 7px;
+            }
+            .sec-head p {
+                color: var(--muted);
+                font-size: 13.5px;
+                margin-left: auto;
+                text-align: right;
+                max-width: 440px;
+            }
 
-  /* ── core workflow flow ── */
-  .flow{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 24px}
-  .flow-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
-  .fstep{flex:1;min-width:130px;background:#fcfbf9;border:1px solid var(--line);border-radius:12px;padding:14px 14px;position:relative}
-  .fstep .n{font-size:11px;font-weight:800;color:var(--faint)}
-  .fstep h4{font-size:14px;margin-top:3px;font-weight:750}
-  .fstep p{font-size:12px;color:var(--muted);margin-top:4px}
-  .arr{display:flex;align-items:center;color:var(--faint);font-size:20px;font-weight:700}
-  .loopbox{margin-top:14px;border:1.5px dashed var(--primary);border-radius:14px;padding:16px 16px 6px;background:linear-gradient(180deg,rgba(255,152,0,.04),transparent)}
-  .loopbox .loop-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--primary-2);
-    background:#fff;border:1px solid rgba(255,152,0,.25);padding:4px 11px;border-radius:999px;margin-bottom:12px}
-  .fstep.accent{background:linear-gradient(135deg,#fffbf5,#fff5e6);border-color:rgba(255,152,0,.3)}
-  .flow-foot{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-  .flow-foot b{color:var(--ink)}
-  .pill-out{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:999px}
+            /* ── core workflow flow ── */
+            .flow {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                padding: 26px 24px;
+            }
+            .flow-row {
+                display: flex;
+                align-items: stretch;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .fstep {
+                flex: 1;
+                min-width: 130px;
+                background: #fcfbf9;
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 14px 14px;
+                position: relative;
+            }
+            .fstep .n {
+                font-size: 11px;
+                font-weight: 800;
+                color: var(--faint);
+            }
+            .fstep h4 {
+                font-size: 14px;
+                margin-top: 3px;
+                font-weight: 750;
+            }
+            .fstep p {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 4px;
+            }
+            .arr {
+                display: flex;
+                align-items: center;
+                color: var(--faint);
+                font-size: 20px;
+                font-weight: 700;
+            }
+            .loopbox {
+                margin-top: 14px;
+                border: 1.5px dashed var(--primary);
+                border-radius: 14px;
+                padding: 16px 16px 6px;
+                background: linear-gradient(180deg, rgba(255, 152, 0, 0.04), transparent);
+            }
+            .loopbox .loop-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--primary-2);
+                background: #fff;
+                border: 1px solid rgba(255, 152, 0, 0.25);
+                padding: 4px 11px;
+                border-radius: 999px;
+                margin-bottom: 12px;
+            }
+            .fstep.accent {
+                background: linear-gradient(135deg, #fffbf5, #fff5e6);
+                border-color: rgba(255, 152, 0, 0.3);
+            }
+            .flow-foot {
+                margin-top: 14px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 13px;
+                color: var(--muted);
+            }
+            .flow-foot b {
+                color: var(--ink);
+            }
+            .pill-out {
+                background: #ecfdf5;
+                color: #047857;
+                border: 1px solid #a7f3d0;
+                font-weight: 700;
+                font-size: 12.5px;
+                padding: 6px 13px;
+                border-radius: 999px;
+            }
 
-  /* ── roadmap timeline ── */
-  .timeline{position:relative;margin-top:6px}
-  .phase{position:relative;padding:0 0 14px 56px;}
-  .phase::before{content:"";position:absolute;left:21px;top:6px;bottom:-8px;width:2px;background:var(--line)}
-  .phase:last-child::before{display:none}
-  .node{position:absolute;left:10px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--todo);z-index:2;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--todo)}
-  .phase.done .node{border-color:var(--done);background:var(--done);color:#fff}
-  .phase.current .node{border-color:var(--current);box-shadow:0 0 0 5px rgba(245,158,11,.18);color:var(--current);animation:pulse2 2s infinite}
-  @keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(245,158,11,.35)}70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
-  .phase.blocked .node{border-color:var(--blocked);color:var(--blocked);border-style:dashed}
-  .phase.deferred .node{border-color:var(--deferred);color:var(--deferred)}
-  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;transition:.15s}
-  .pcard:hover{border-color:#cfd5e6}
-  .phead{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
-  .phead .ttl{font-weight:780;font-size:15.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .phead .goal{color:var(--muted);font-size:13px;flex:1;min-width:160px}
-  .status-pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
-  .s-done{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
-  .s-current{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
-  .s-todo{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
-  .s-blocked{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
-  .s-deferred{background:#f8fafc;color:#475569;border:1px solid #e2e8f0}
-  .chev{margin-left:6px;color:var(--faint);transition:.2s;font-size:13px}
-  .phase.open .chev{transform:rotate(90deg)}
-  .pbody{display:none;padding:2px 18px 18px;border-top:1px solid var(--line)}
-  .phase.open .pbody{display:block}
-  .pbody .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
-  .pbody h5{font-size:12px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
-  .pbody ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-  .pbody li{font-size:13px;color:#33405c;padding-left:18px;position:relative}
-  .pbody li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--primary);opacity:.55}
-  .pbody .gate li::before{background:var(--done);border-radius:50%}
-  .note{margin-top:12px;font-size:12.5px;color:#7e22ce;background:#faf5ff;border:1px solid #e9d5ff;padding:8px 12px;border-radius:999px}
+            /* ── roadmap timeline ── */
+            .timeline {
+                position: relative;
+                margin-top: 6px;
+            }
+            .phase {
+                position: relative;
+                padding: 0 0 14px 56px;
+            }
+            .phase::before {
+                content: "";
+                position: absolute;
+                left: 21px;
+                top: 6px;
+                bottom: -8px;
+                width: 2px;
+                background: var(--line);
+            }
+            .phase:last-child::before {
+                display: none;
+            }
+            .node {
+                position: absolute;
+                left: 10px;
+                top: 4px;
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background: #fff;
+                border: 3px solid var(--todo);
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                font-weight: 800;
+                color: var(--todo);
+            }
+            .phase.done .node {
+                border-color: var(--done);
+                background: var(--done);
+                color: #fff;
+            }
+            .phase.current .node {
+                border-color: var(--current);
+                box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.18);
+                color: var(--current);
+                animation: pulse2 2s infinite;
+            }
+            @keyframes pulse2 {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35);
+                }
+                70% {
+                    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+                }
+            }
+            .phase.blocked .node {
+                border-color: var(--blocked);
+                color: var(--blocked);
+                border-style: dashed;
+            }
+            .phase.deferred .node {
+                border-color: var(--deferred);
+                color: var(--deferred);
+            }
+            .pcard {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                box-shadow: var(--shadow);
+                overflow: hidden;
+                transition: 0.15s;
+            }
+            .pcard:hover {
+                border-color: #cfd5e6;
+            }
+            .phead {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 14px 18px;
+                cursor: pointer;
+                user-select: none;
+            }
+            .phead .ttl {
+                font-weight: 780;
+                font-size: 15.5px;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                flex-wrap: wrap;
+            }
+            .phead .goal {
+                color: var(--muted);
+                font-size: 13px;
+                flex: 1;
+                min-width: 160px;
+            }
+            .status-pill {
+                font-size: 11px;
+                font-weight: 800;
+                padding: 3px 10px;
+                border-radius: 999px;
+                white-space: nowrap;
+            }
+            .s-done {
+                background: #ecfdf5;
+                color: #047857;
+                border: 1px solid #a7f3d0;
+            }
+            .s-current {
+                background: #fffbeb;
+                color: #b45309;
+                border: 1px solid #fde68a;
+            }
+            .s-todo {
+                background: #f1f5f9;
+                color: #475569;
+                border: 1px solid #e2e8f0;
+            }
+            .s-blocked {
+                background: #faf5ff;
+                color: #7e22ce;
+                border: 1px solid #e9d5ff;
+            }
+            .s-deferred {
+                background: #f8fafc;
+                color: #475569;
+                border: 1px solid #e2e8f0;
+            }
+            .chev {
+                margin-left: 6px;
+                color: var(--faint);
+                transition: 0.2s;
+                font-size: 13px;
+            }
+            .phase.open .chev {
+                transform: rotate(90deg);
+            }
+            .pbody {
+                display: none;
+                padding: 2px 18px 18px;
+                border-top: 1px solid var(--line);
+            }
+            .phase.open .pbody {
+                display: block;
+            }
+            .pbody .grid2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+                margin-top: 14px;
+            }
+            .pbody h5 {
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--faint);
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                margin-bottom: 7px;
+            }
+            .pbody ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .pbody li {
+                font-size: 13px;
+                color: #33405c;
+                padding-left: 18px;
+                position: relative;
+            }
+            .pbody li::before {
+                content: "";
+                position: absolute;
+                left: 2px;
+                top: 8px;
+                width: 6px;
+                height: 6px;
+                border-radius: 2px;
+                background: var(--primary);
+                opacity: 0.55;
+            }
+            .pbody .gate li::before {
+                background: var(--done);
+                border-radius: 50%;
+            }
+            .note {
+                margin-top: 12px;
+                font-size: 12.5px;
+                color: #7e22ce;
+                background: #faf5ff;
+                border: 1px solid #e9d5ff;
+                padding: 8px 12px;
+                border-radius: 999px;
+            }
 
-  /* ── architecture ── */
-  .arch{display:grid;grid-template-columns:1fr;gap:14px}
-  .layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px}
-  .layer .lt{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:13px}
-  .layer .lt .badge{font-size:11px;font-weight:700;color:var(--muted);background:#f1f5f9;border:1px solid var(--line);padding:2px 9px;border-radius:7px}
-  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
-  .mod{background:#fcfbf9;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-  .mod .mn{font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .mod .md{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .st{font-size:13px}
-  .st.ok{filter:saturate(1)}
-  .bridge{text-align:center;color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.1em;padding:2px}
-  .adps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .adp{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fcfbf9}
-  .adp.muted{border-style:dashed;opacity:.85}
-  .adp h5{font-size:13.5px;font-weight:780;display:flex;align-items:center;gap:8px}
-  .adp p{font-size:12px;color:var(--muted);margin-top:5px}
-  .verbs{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
-  .verbs span{font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:7px;color:#475569}
+            /* ── architecture ── */
+            .arch {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .layer {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                box-shadow: var(--shadow);
+                padding: 18px 20px;
+            }
+            .layer .lt {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-weight: 800;
+                font-size: 15px;
+                margin-bottom: 13px;
+            }
+            .layer .lt .badge {
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--muted);
+                background: #f1f5f9;
+                border: 1px solid var(--line);
+                padding: 2px 9px;
+                border-radius: 7px;
+            }
+            .mods {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 9px;
+            }
+            .mod {
+                background: #fcfbf9;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                padding: 10px 12px;
+            }
+            .mod .mn {
+                font-weight: 700;
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px;
+            }
+            .mod .md {
+                font-size: 11.5px;
+                color: var(--muted);
+                margin-top: 3px;
+            }
+            .st {
+                font-size: 13px;
+            }
+            .st.ok {
+                filter: saturate(1);
+            }
+            .bridge {
+                text-align: center;
+                color: var(--faint);
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                padding: 2px;
+            }
+            .adps {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .adp {
+                border: 1px solid var(--line);
+                border-radius: 11px;
+                padding: 13px 15px;
+                background: #fcfbf9;
+            }
+            .adp.muted {
+                border-style: dashed;
+                opacity: 0.85;
+            }
+            .adp h5 {
+                font-size: 13.5px;
+                font-weight: 780;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .adp p {
+                font-size: 12px;
+                color: var(--muted);
+                margin-top: 5px;
+            }
+            .verbs {
+                display: flex;
+                gap: 6px;
+                margin-top: 9px;
+                flex-wrap: wrap;
+            }
+            .verbs span {
+                font-size: 11px;
+                font-weight: 700;
+                background: #fff;
+                border: 1px solid var(--line);
+                padding: 3px 9px;
+                border-radius: 7px;
+                color: #475569;
+            }
 
-  /* milestones */
-  .ms{position:relative;padding-left:26px}
-  .ms::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .mitem{position:relative;margin-bottom:16px}
-  .mitem::before{content:"";position:absolute;left:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--primary);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--line)}
-  .mitem.fresh::before{background:var(--current);box-shadow:0 0 0 2px #fde68a}
-  .mitem .mdate{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.03em}
-  .mitem .mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:13px 16px;margin-top:5px}
-  .mitem .mcard h4{font-size:14.5px;font-weight:780;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .mitem .mcard p{font-size:13px;color:var(--muted);margin-top:5px}
-  .mitem .mcard .ref{font-size:11.5px;color:var(--primary-2);font-weight:700;margin-top:8px;display:inline-block;background:rgba(255,152,0,.08);padding:3px 9px;border-radius:7px}
-  .tag-foundation{font-size:10px;font-weight:800;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;padding:1px 7px;border-radius:5px}
-  .tag-pivot{font-size:10px;font-weight:800;color:#b45309;background:#fffbeb;border:1px solid #fde68a;padding:1px 7px;border-radius:5px}
+            /* milestones */
+            .ms {
+                position: relative;
+                padding-left: 26px;
+            }
+            .ms::before {
+                content: "";
+                position: absolute;
+                left: 6px;
+                top: 6px;
+                bottom: 6px;
+                width: 2px;
+                background: var(--line);
+            }
+            .mitem {
+                position: relative;
+                margin-bottom: 16px;
+            }
+            .mitem::before {
+                content: "";
+                position: absolute;
+                left: -23px;
+                top: 5px;
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                background: var(--primary);
+                border: 2.5px solid #fff;
+                box-shadow: 0 0 0 2px var(--line);
+            }
+            .mitem.fresh::before {
+                background: var(--current);
+                box-shadow: 0 0 0 2px #fde68a;
+            }
+            .mitem .mdate {
+                font-size: 11.5px;
+                font-weight: 800;
+                color: var(--faint);
+                letter-spacing: 0.03em;
+            }
+            .mitem .mcard {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                box-shadow: var(--shadow);
+                padding: 13px 16px;
+                margin-top: 5px;
+            }
+            .mitem .mcard h4 {
+                font-size: 14.5px;
+                font-weight: 780;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                flex-wrap: wrap;
+            }
+            .mitem .mcard p {
+                font-size: 13px;
+                color: var(--muted);
+                margin-top: 5px;
+            }
+            .mitem .mcard .ref {
+                font-size: 11.5px;
+                color: var(--primary-2);
+                font-weight: 700;
+                margin-top: 8px;
+                display: inline-block;
+                background: rgba(255, 152, 0, 0.08);
+                padding: 3px 9px;
+                border-radius: 7px;
+            }
+            .tag-foundation {
+                font-size: 10px;
+                font-weight: 800;
+                color: #475569;
+                background: #f1f5f9;
+                border: 1px solid #e2e8f0;
+                padding: 1px 7px;
+                border-radius: 5px;
+            }
+            .tag-pivot {
+                font-size: 10px;
+                font-weight: 800;
+                color: #b45309;
+                background: #fffbeb;
+                border: 1px solid #fde68a;
+                padding: 1px 7px;
+                border-radius: 5px;
+            }
 
-  footer{margin-top:46px;padding:22px 0;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;text-align:center}
-  footer code{background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:5px;font-size:12px}
+            footer {
+                margin-top: 46px;
+                padding: 22px 0;
+                border-top: 1px solid var(--line);
+                color: var(--faint);
+                font-size: 12.5px;
+                text-align: center;
+            }
+            footer code {
+                background: #fff;
+                border: 1px solid var(--line);
+                padding: 1px 6px;
+                border-radius: 5px;
+                font-size: 12px;
+            }
 
-  @media(max-width:840px){
-    .nowcard{grid-template-columns:1fr}.nowcard .r{border-left:none;border-top:1px solid rgba(255,255,255,.12)}
-    .pbody .grid2{grid-template-columns:1fr}.adps{grid-template-columns:1fr}
-    .sec-head p{display:none}nav.sections{display:none}
-  }
-</style>
-</head>
-<body>
+            @media (max-width: 840px) {
+                .nowcard {
+                    grid-template-columns: 1fr;
+                }
+                .nowcard .r {
+                    border-left: none;
+                    border-top: 1px solid rgba(255, 255, 255, 0.12);
+                }
+                .pbody .grid2 {
+                    grid-template-columns: 1fr;
+                }
+                .adps {
+                    grid-template-columns: 1fr;
+                }
+                .sec-head p {
+                    display: none;
+                }
+                nav.sections {
+                    display: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="top">
+            <div class="wrap top-inner">
+                <div class="brand"><span class="dot"></span>Gourmet Atelier <small>微信小程序 · 路线图</small></div>
+                <nav class="sections">
+                    <a href="#now">当前位置</a>
+                    <a href="#flow">交互路径</a>
+                    <a href="#roadmap">路线图</a>
+                    <a href="#arch">架构</a>
+                    <a href="#log">更新日志</a>
+                </nav>
+            </div>
+        </header>
 
-<header class="top">
-  <div class="wrap top-inner">
-    <div class="brand"><span class="dot"></span>Gourmet Atelier <small>微信小程序 · 路线图</small></div>
-    <nav class="sections">
-      <a href="#now">当前位置</a>
-      <a href="#flow">交互路径</a>
-      <a href="#roadmap">路线图</a>
-      <a href="#arch">架构</a>
-      <a href="#log">更新日志</a>
-    </nav>
-  </div>
-</header>
+        <div class="wrap">
+            <!-- HERO -->
+            <div class="hero" id="now">
+                <div class="stamp">📌 微信小程序 + 云开发架构 · Saffron Hearth 艺术设计系统</div>
+                <h1>Gourmet Atelier 项目路线图与进度看板</h1>
+                <p class="lead"><b>北极星</b>：基于微信小程序全栈云开发的高端美食决策与社交协同中心。支持多组织切换、日记瀑布流、偏好分析等功能，预留用户日记数、收藏数、关注数等核心统计指标展现。</p>
 
-<div class="wrap">
+                <div class="nowcard">
+                    <div class="l">
+                        <div class="tag"><span class="pulse"></span>YOU ARE HERE · 当前位置</div>
+                        <h2 id="cp-title">项目初始化已完成，准备启动核心基准</h2>
+                        <p id="cp-desc">WeChat 微信小程序前端 + 微信云开发 (Cloud Database, Cloud Functions) 架构底盘设计完成。在 user_profiles 预留了用户日记数、收藏数、关注数及被关注数指标。下一步：初始化微信小程序 F00 基线。</p>
+                    </div>
+                    <div class="r">
+                        <div class="ring-row">
+                            <div class="ring">
+                                <svg width="96" height="96" viewBox="0 0 96 96">
+                                    <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.16)" stroke-width="9" fill="none" />
+                                    <circle id="ring-fg" cx="48" cy="48" r="40" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" />
+                                </svg>
+                                <div class="pct"><b id="ring-pct">0%</b><span>完成度</span></div>
+                            </div>
+                            <div class="mini-legend">
+                                <div><i style="background: #10b981"></i>已完成</div>
+                                <div><i style="background: #f59e0b"></i>进行中 / 下一步</div>
+                                <div><i style="background: #94a3b8"></i>待开始</div>
+                                <div><i style="background: #a855f7"></i>挂起</div>
+                                <div><i style="background: #64748b"></i>后置</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-  <!-- HERO -->
-  <div class="hero" id="now">
-    <div class="stamp">📌 微信小程序 + 云开发架构 · Saffron Hearth 艺术设计系统</div>
-    <h1>Gourmet Atelier 项目路线图与进度看板</h1>
-    <p class="lead">
-      <b>北极星</b>：基于微信小程序全栈云开发的高端美食决策与社交协同中心。支持多组织切换、日记瀑布流、偏好分析等功能，预留用户日记数、收藏数、关注数等核心统计指标展现。
-    </p>
+            <!-- CORE WORKFLOW -->
+            <section id="flow">
+                <div class="sec-head">
+                    <h3>核心页面交互流</h3>
+                    <span class="k">产品主交互</span>
+                    <p>用户日常饮食的流转周期：打开首页、触发灵感、加菜制作、回顾日记、分析画像。</p>
+                </div>
+                <div class="flow">
+                    <div class="flow-row">
+                        <div class="fstep">
+                            <div class="n">STEP 1</div>
+                            <h4>美食首页</h4>
+                            <p>沉浸式内容头部，快捷获取 Chef's Choice 特别推荐</p>
+                        </div>
+                        <div class="arr">→</div>
+                        <div class="fstep">
+                            <div class="n">STEP 2</div>
+                            <h4>决策/配菜</h4>
+                            <p>圆形卡片灵感闪现，或多维度选菜流程进行系统自动配菜</p>
+                        </div>
+                        <div class="arr">→</div>
+                        <div class="fstep">
+                            <div class="n">STEP 3</div>
+                            <h4>日记与记录</h4>
+                            <p>记录情感饮食历程，按年月记录家庭/个人饮食足迹</p>
+                        </div>
+                    </div>
 
-    <div class="nowcard">
-      <div class="l">
-        <div class="tag"><span class="pulse"></span>YOU ARE HERE · 当前位置</div>
-        <h2 id="cp-title">项目初始化已完成，准备启动核心基准</h2>
-        <p id="cp-desc">WeChat 微信小程序前端 + 微信云开发 (Cloud Database, Cloud Functions) 架构底盘设计完成。在 user_profiles 预留了用户日记数、收藏数、关注数及被关注数指标。下一步：初始化微信小程序 F00 基线。</p>
-      </div>
-      <div class="r">
-        <div class="ring-row">
-          <div class="ring">
-            <svg width="96" height="96" viewBox="0 0 96 96">
-              <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.16)" stroke-width="9" fill="none"/>
-              <circle id="ring-fg" cx="48" cy="48" r="40" stroke="#ffffff" stroke-width="9" fill="none"
-                stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
-            </svg>
-            <div class="pct"><b id="ring-pct">0%</b><span>完成度</span></div>
-          </div>
-          <div class="mini-legend">
-            <div><i style="background:#10b981"></i>已完成</div>
-            <div><i style="background:#f59e0b"></i>进行中 / 下一步</div>
-            <div><i style="background:#94a3b8"></i>待开始</div>
-            <div><i style="background:#a855f7"></i>挂起</div>
-            <div><i style="background:#64748b"></i>后置</div>
-          </div>
+                    <div class="loopbox">
+                        <span class="loop-tag">👥 家庭协同与组织分享</span>
+                        <div class="flow-row">
+                            <div class="fstep accent">
+                                <div class="n">协同 A</div>
+                                <h4>我的组织</h4>
+                                <p>建立"我们的家"，邀请成员共同制定每日菜单</p>
+                            </div>
+                            <div class="arr">→</div>
+                            <div class="fstep accent">
+                                <div class="n">协同 B</div>
+                                <h4>扫码裂变</h4>
+                                <p>在组织内生成二维码和邀请弹窗，支持一键切换协同空间</p>
+                            </div>
+                            <div class="arr">→</div>
+                            <div class="fstep accent">
+                                <div class="n">协同 C</div>
+                                <h4>画像生成</h4>
+                                <p>展现用户日记数、收藏数与关注数，口味分析折线与饼图</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROADMAP -->
+            <section id="roadmap">
+                <div class="sec-head">
+                    <h3>分阶段路线图</h3>
+                    <span class="k">阶段 0 → 5</span>
+                    <p>分级推进，每阶段任务均需经过 DoD 三层检验门。点击任意阶段展开查看。</p>
+                </div>
+                <div id="foundation"></div>
+                <div class="timeline" id="timeline"></div>
+            </section>
+
+            <!-- ARCHITECTURE -->
+            <section id="arch">
+                <div class="sec-head">
+                    <h3>架构总览</h3>
+                    <span class="k">微信小程序云开发</span>
+                    <p>完全脱离传统复杂后端，使用微信云数据库、云函数和云存储，实现轻量级全栈闭环。</p>
+                </div>
+                <div class="arch">
+                    <div class="layer">
+                        <div class="lt">☁️ 云开发端 (Cloud Functions & Database)</div>
+                        <div class="mods" id="core-mods"></div>
+                    </div>
+                    <div class="bridge">▲ wx.cloud 统一调用 API ▲</div>
+                    <div class="layer">
+                        <div class="lt">🔌 微信小程序页面 (pages/)</div>
+                        <div class="adps">
+                            <div class="adp">
+                                <h5>🌐 决策前端 <span class="status-pill s-current">规划中</span></h5>
+                                <p>基于原生小程序开发的 iOS 毛玻璃风格主页与"今天吃什么"随机摇奖，全站大圆角交互。</p>
+                            </div>
+                            <div class="adp">
+                                <h5>📊 个人中心与统计 <span class="status-pill s-todo">规划中</span></h5>
+                                <p>日记瀑布流、偏好数据图表，同步呈现日记数、收藏数、关注数核心指标。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UPDATE LOG -->
+            <section id="log">
+                <div class="sec-head">
+                    <h3>更新日志 / 里程碑</h3>
+                    <span class="k">newest first</span>
+                </div>
+                <div class="ms" id="milestones"></div>
+            </section>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- CORE WORKFLOW -->
-  <section id="flow">
-    <div class="sec-head">
-      <h3>核心页面交互流</h3><span class="k">产品主交互</span>
-      <p>用户日常饮食的流转周期：打开首页、触发灵感、加菜制作、回顾日记、分析画像。</p>
-    </div>
-    <div class="flow">
-      <div class="flow-row">
-        <div class="fstep"><div class="n">STEP 1</div><h4>美食首页</h4><p>沉浸式内容头部，快捷获取 Chef's Choice 特别推荐</p></div>
-        <div class="arr">→</div>
-        <div class="fstep"><div class="n">STEP 2</div><h4>决策/配菜</h4><p>圆形卡片灵感闪现，或多维度选菜流程进行系统自动配菜</p></div>
-        <div class="arr">→</div>
-        <div class="fstep"><div class="n">STEP 3</div><h4>日记与记录</h4><p>记录情感饮食历程，按年月记录家庭/个人饮食足迹</p></div>
-      </div>
+        <footer class="wrap">本页与 <code>TASKS.md</code> / <code>MEMORY.md</code> / <code>memory/</code> 同步维护（矛盾时以 <code>TASKS.md</code> 为准）</footer>
 
-      <div class="loopbox">
-        <span class="loop-tag">👥 家庭协同与组织分享</span>
-        <div class="flow-row">
-          <div class="fstep accent"><div class="n">协同 A</div><h4>我的组织</h4><p>建立“我们的家”，邀请成员共同制定每日菜单</p></div>
-          <div class="arr">→</div>
-          <div class="fstep accent"><div class="n">协同 B</div><h4>扫码裂变</h4><p>在组织内生成二维码和邀请弹窗，支持一键切换协同空间</p></div>
-          <div class="arr">→</div>
-          <div class="fstep accent"><div class="n">协同 C</div><h4>画像生成</h4><p>展现用户日记数、收藏数与关注数，口味分析折线与饼图</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+        <script>
+            /* ════════════════ 当前位置（每次大更新检查/更新）════════════════ */
+            const CURRENT_POSITION = {
+              title: "阶段一至三全部完成，准备启动阶段四 · 体验优化",
+              desc: "Phase 1-3 已全部完成：MVP 核心功能（首页/今天吃什么/点菜/新增菜品/私人菜单）、内容与记录（美食日记/点菜记录/数据分析）、社交与组织（组织管理/邀请机制/成员管理）。共 11 个 F 任务 done。下一步：进入 Phase 4 体验优化（深色模式、交互微调、性能优化）。"
+            };
 
-  <!-- ROADMAP -->
-  <section id="roadmap">
-    <div class="sec-head">
-      <h3>分阶段路线图</h3><span class="k">阶段 0 → 5</span>
-      <p>分级推进，每阶段任务均需经过 DoD 三层检验门。点击任意阶段展开查看。</p>
-    </div>
-    <div id="foundation"></div>
-    <div class="timeline" id="timeline"></div>
-  </section>
+            /* ════════════════ 已完成的基底 ════════════════ */
+            const FOUNDATION = {
+              title: "项目文档骨架",
+              items: [
+                "Saffron Hearth 视觉主题确定（#FF9800 温暖橙色，大圆角，iOS 毛玻璃效果）",
+                "Gourmet Atelier 12个 Screen ID 梳理与映射",
+                "微信小程序 + 微信云开发 (NoSQL) 技术选型确认",
+                "8 个核心数据库集合结构设计完成",
+                "4 阶段迭代路线规划（MVP → 内容 → 社交 → 优化）"
+              ]
+            };
 
-  <!-- ARCHITECTURE -->
-  <section id="arch">
-    <div class="sec-head">
-      <h3>架构总览</h3><span class="k">微信小程序云开发</span>
-      <p>完全脱离传统复杂后端，使用微信云数据库、云函数和云存储，实现轻量级全栈闭环。</p>
-    </div>
-    <div class="arch">
-      <div class="layer">
-        <div class="lt">☁️ 云开发端 (Cloud Functions & Database)</div>
-        <div class="mods" id="core-mods"></div>
-      </div>
-      <div class="bridge">▲ wx.cloud 统一调用 API ▲</div>
-      <div class="layer">
-        <div class="lt">🔌 微信小程序页面 (pages/)</div>
-        <div class="adps">
-          <div class="adp">
-            <h5>🌐 决策前端 <span class="status-pill s-current">规划中</span></h5>
-            <p>基于原生小程序开发的 iOS 毛玻璃风格主页与“今天吃什么”随机摇奖，全站大圆角交互。</p>
-          </div>
-          <div class="adp">
-            <h5>📊 个人中心与统计 <span class="status-pill s-todo">规划中</span></h5>
-            <p>日记瀑布流、偏好数据图表，同步呈现日记数、收藏数、关注数核心指标。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            /* ════════════════ 路线图：阶段 1–4 ════════════════ */
+            const PHASES = [
+              { id:"1", title:"MVP 核心功能", status:"done", tasks:["F00","F01","F02","F03","F04","F05","F06","F07"],
+                goal:"实现微信小程序核心决策流程，包括首页决策入口、今天吃什么随机推荐、点菜流程、私人菜单收藏管理",
+                todo:["F00 初始化运行基线","F01 云数据库集合初始化","F02 美食决策首页","F03 今天吃什么随机推荐","F04 决策与菜品库云函数","F05 点菜流程","F06 新增菜品详情","F07 私人菜单"],
+                gate:["微信开发者工具能导入项目并正常编译","模拟器能显示首页且无报错","云开发环境连接正常","核心决策流程端到端可用"] },
 
-  <!-- UPDATE LOG -->
-  <section id="log">
-    <div class="sec-head">
-      <h3>更新日志 / 里程碑</h3><span class="k">newest first</span>
-    </div>
-    <div class="ms" id="milestones"></div>
-  </section>
+              { id:"2", title:"内容与记录", status:"done", tasks:["F08","F09","F10"],
+                goal:"实现美食日记、点菜记录、数据分析功能，让用户能记录饮食体验并查看个人口味画像",
+                todo:["F08 美食日记","F09 点菜记录","F10 数据分析"],
+                gate:["美食日记能正常记录和展示","点菜记录支持历史回顾和再次点单","数据分析页面能展示口味偏好图表"] },
 
-</div>
+              { id:"3", title:"社交与组织", status:"done", tasks:["F11"],
+                goal:"实现组织管理、邀请机制、多组织切换功能，支持家庭/团队协同用餐",
+                todo:["F11 组织管理（含邀请机制、成员管理）"],
+                gate:["组织创建和成员管理正常","邀请码能正常生成和使用","多组织切换后数据上下文随之切换"] },
 
-<footer class="wrap">
-  本页与 <code>TASKS.md</code> / <code>MEMORY.md</code> / <code>memory/</code> 同步维护（矛盾时以 <code>TASKS.md</code> 为准）
-</footer>
+              { id:"4", title:"体验优化", status:"current", tasks:[],
+                goal:"深色模式适配、交互微调、性能优化，提升整体用户体验",
+                todo:["深色模式 Bauhaus 风格适配","交互微动画优化","性能优化与真机测试"],
+                gate:["Bauhaus 风格深色模式完美适配","交互微动画流畅","真机测试无卡顿"] }
+            ];
 
-<script>
-/* ════════════════ 当前位置（每次大更新检查/更新）════════════════ */
-const CURRENT_POSITION = {
-  title: “F00 初始化运行基线已完成，准备启动阶段一 · MVP 核心功能”,
-  desc: “F00 初始化运行基线已完成（项目结构创建、云开发配置、首页基础实现）。下一步：执行 F01 云数据库集合初始化，建立数据库集合与安全规则。”
-};
+            /* ════════════════ 核心 6 模块 ════════════════ */
+            const CORE_MODS = [
+              { n:"美食决策模块", d:"首页决策入口 + 今天吃什么随机推荐", s:"✅" },
+              { n:"点菜流程模块", d:"菜品库筛选 + 随机加菜 + 临时加菜", s:"✅" },
+              { n:"私人菜单模块", d:"收藏管理 + 多维度过滤 + 模糊搜索", s:"✅" },
+              { n:"美食日记模块", d:"情感化记录 + 瀑布流展示", s:"✅" },
+              { n:"数据分析模块", d:"Gourmet Persona 画像 + 口味偏好图表", s:"✅" },
+              { n:"组织管理模块", d:"成员协同 + 邀请机制 + 多组织切换", s:"✅" }
+            ];
 
-/* ════════════════ 已完成的基底 ════════════════ */
-const FOUNDATION = {
-  title: “项目文档骨架”,
-  items: [
-    “Saffron Hearth 视觉主题确定（#FF9800 温暖橙色，大圆角，iOS 毛玻璃效果）”,
-    “Gourmet Atelier 12个 Screen ID 梳理与映射”,
-    “微信小程序 + 微信云开发 (NoSQL) 技术选型确认”,
-    “8 个核心数据库集合结构设计完成”,
-    “4 阶段迭代路线规划（MVP → 内容 → 社交 → 优化）”
-  ]
-};
+            /* ════════════════ 更新日志 ════════════════ */
+            const MILESTONES = [
+              { date:"2026-06-17", fresh:true, type:"foundation", title:"Phase 1-3 全部完成", ref:"memory/260617-02-phase2-content.md",
+                body:"Phase 1 MVP 核心功能（首页/今天吃什么/点菜/新增菜品/私人菜单）、Phase 2 内容与记录（美食日记/点菜记录/数据分析）、Phase 3 社交与组织（组织管理/邀请机制/成员管理）全部完成。共 11 个 F 任务 done，6 个核心模块全部 ✅。Figma 设计稿全面对齐 6 个页面。" },
+              { date:"2026-06-16", type:"pivot", title:"重新初始化项目文档", ref:"memory/260616-17-reinit.md",
+                body:"基于 init.md 内容更新，重新生成项目文档骨架。更新 MEMORY.md 全局注意事项，补充微信云开发约束。确认 4 阶段迭代路线：MVP 核心功能 → 内容与记录 → 社交与组织 → 体验优化。" },
+              { date:"2026-06-16", type:"foundation", title:"项目初始化", ref:"memory/260616-16-project-init.md",
+                body:"基于 init.md 提取 Gourmet Atelier PRD 需求，完成项目文档骨架初始化。确认微信小程序 + 云开发技术选型，设计 8 个核心数据库集合。" }
+            ];
 
-/* ════════════════ 路线图：阶段 1–4 ════════════════ */
-const PHASES = [
-  { id:”1”, title:”MVP 核心功能”, status:”current”, tasks:[“F00”,”F01”,”F02”,”F03”,”F04”,”F05”,”F06”,”F07”],
-    goal:”实现微信小程序核心决策流程，包括首页决策入口、今天吃什么随机推荐、点菜流程、私人菜单收藏管理”,
-    todo:[“F00 初始化运行基线：创建小程序项目结构，配置云开发环境”,”F01 云数据库集合初始化”,”F02 美食决策首页”,”F03 今天吃什么随机推荐”,”F04 决策与菜品库云函数”,”F05 点菜流程”,”F06 新增菜品详情”,”F07 私人菜单”],
-    gate:[“微信开发者工具能导入项目并正常编译”,”模拟器能显示首页且无报错”,”云开发环境连接正常”,”核心决策流程端到端可用”] },
+            /* ════════════════ 渲染 ════════════════ */
+            const $ = (s,el=document)=>el.querySelector(s);
+            const sLabel = {done:"已完成",current:"进行中",todo:"待开始",blocked:"挂起",deferred:"后置"};
 
-  { id:”2”, title:”内容与记录”, status:”todo”, tasks:[],
-    goal:”实现美食日记、点菜记录、数据分析功能，让用户能记录饮食体验并查看个人口味画像”,
-    todo:[“（进入本阶段时再细化 F 任务）”],
-    gate:[“美食日记能正常记录和展示”,”点菜记录支持历史回顾和再次点单”,”数据分析页面能展示口味偏好图表”] },
+            // 当前位置
+            $("#cp-title").textContent = CURRENT_POSITION.title;
+            $("#cp-desc").textContent = CURRENT_POSITION.desc;
 
-  { id:”3”, title:”社交与组织”, status:”todo”, tasks:[],
-    goal:”实现组织管理、邀请机制、多组织切换功能，支持家庭/团队协同用餐”,
-    todo:[“（进入本阶段时再细化 F 任务）”],
-    gate:[“组织创建和成员管理正常”,”邀请二维码/链接能正常生成和使用”,”多组织切换后数据上下文随之切换”] },
+            // 进度环
+            (function(){
+              const counted = PHASES.filter(p=>p.status!=="blocked"&&p.status!=="deferred");
+              const done = counted.filter(p=>p.status==="done").length;
+              const pct = counted.length ? Math.round(done/counted.length*100) : 0;
+              $("#ring-pct").textContent = pct+"%";
+              const C = 2*Math.PI*40;
+              $("#ring-fg").setAttribute("stroke-dashoffset", C*(1-pct/100));
+            })();
 
-  { id:”4”, title:”体验优化”, status:”todo”, tasks:[],
-    goal:”深色模式适配、交互微调、性能优化，提升整体用户体验”,
-    todo:[“（进入本阶段时再细化 F 任务）”],
-    gate:[“Bauhaus 风格深色模式完美适配”,”交互微动画流畅”,”真机测试无卡顿”] }
-];
+            // foundation block
+            (function(){
+              const f = FOUNDATION;
+              $("#foundation").innerHTML =
+                `<div class="pcard phase done" style="margin:0 0 18px;border-left:4px solid var(--done)">
+                   <div class="phead" data-toggle>
+                     <span style="font-size:18px">✅</span>
+                     <span class="ttl">${f.title}<span class="status-pill s-done">已完成</span></span>
+                     <span class="goal">项目启动前的基底构建</span>
+                     <span class="chev">▶</span>
+                   </div>
+                   <div class="pbody"><div style="margin-top:14px"><h5>已落地</h5><ul>${f.items.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>
+                 </div>`;
+            })();
 
-/* ════════════════ 核心 6 模块 ════════════════ */
-const CORE_MODS = [
-  { n:”美食决策模块”, d:”首页决策入口 + 今天吃什么随机推荐”, s:”⬜” },
-  { n:”点菜流程模块”, d:”菜品库筛选 + 随机加菜 + 临时加菜”, s:”⬜” },
-  { n:”私人菜单模块”, d:”收藏管理 + 多维度过滤 + 模糊搜索”, s:”⬜” },
-  { n:”美食日记模块”, d:”情感化记录 + 瀑布流展示”, s:”⬜” },
-  { n:”数据分析模块”, d:”Gourmet Persona 画像 + 口味偏好图表”, s:”⬜” },
-  { n:”组织管理模块”, d:”成员协同 + 邀请机制 + 多组织切换”, s:”⬜” }
-];
+            // timeline
+            (function(){
+              $("#timeline").innerHTML = PHASES.map(p=>`
+                <div class="phase ${p.status} ${p.status==='current'?'open':''}">
+                  <div class="node">${p.status==='done'?'✓':p.id}</div>
+                  <div class="pcard">
+                    <div class="phead" data-toggle>
+                      <span class="ttl">阶段 ${p.id} · ${p.title}${p.star?' <span class="status-pill" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa">★ 核心</span>':''}
+                        <span class="status-pill s-${p.status}">${sLabel[p.status]}</span>${p.tasks&&p.tasks.length?` <span class="status-pill" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe" title="TASKS.md 关联任务">${p.tasks.join(" · ")}</span>`:''}</span>
+                      <span class="goal">${p.goal}</span>
+                      <span class="chev">▶</span>
+                    </div>
+                    <div class="pbody">
+                      ${p.note?`<div class="note">${p.note}</div>`:''}
+                      <div class="grid2">
+                        <div><h5>要做</h5><ul>${p.todo.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+                        <div><h5>通过标准</h5><ul class="gate">${p.gate.map(g=>`<li>${g}</li>`).join("")}</ul></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>`).join("");
+            })();
 
-/* ════════════════ 更新日志 ════════════════ */
-const MILESTONES = [
-  { date:”2026-06-16”, fresh:true, type:”pivot”, title:”重新初始化项目文档”, ref:”memory/260616-17-reinit.md”,
-    body:”基于 init.md 内容更新，重新生成项目文档骨架。更新 MEMORY.md 全局注意事项，补充微信云开发约束。确认 4 阶段迭代路线：MVP 核心功能 → 内容与记录 → 社交与组织 → 体验优化。” },
-  { date:”2026-06-16”, type:”foundation”, title:”项目初始化”, ref:”memory/260616-16-project-init.md”,
-    body:”基于 init.md 提取 Gourmet Atelier PRD 需求，完成项目文档骨架初始化。确认微信小程序 + 云开发技术选型，设计 8 个核心数据库集合。” }
-];
+            // core modules
+            $("#core-mods").innerHTML = CORE_MODS.map(m=>`
+              <div class="mod"><div class="mn"><span>${m.n}</span><span class="st">${m.s}</span></div><div class="md">${m.d}</div></div>`).join("");
 
-/* ════════════════ 渲染 ════════════════ */
-const $ = (s,el=document)=>el.querySelector(s);
-const sLabel = {done:"已完成",current:"进行中",todo:"待开始",blocked:"挂起",deferred:"后置"};
+            // milestones
+            const tType = {pivot:'<span class="tag-pivot">方向/决策</span>',foundation:'<span class="tag-foundation">基础落地</span>'};
+            $("#milestones").innerHTML = MILESTONES.map(m=>`
+              <div class="mitem ${m.fresh?'fresh':''}">
+                <div class="mdate">${m.date}</div>
+                <div class="mcard">
+                  <h4>${m.title} ${tType[m.type]||''}</h4>
+                  <p>${m.body}</p>
+                  ${m.ref?`<span class="ref">📄 ${m.ref}</span>`:''}
+                </div>
+              </div>`).join("");
 
-// 当前位置
-$("#cp-title").textContent = CURRENT_POSITION.title;
-$("#cp-desc").textContent = CURRENT_POSITION.desc;
+            // 折叠交互
+            document.addEventListener("click", e=>{
+              const h = e.target.closest("[data-toggle]");
+              if(!h) return;
+              h.closest(".phase").classList.toggle("open");
+            });
 
-// 进度环
-(function(){
-  const counted = PHASES.filter(p=>p.status!=="blocked"&&p.status!=="deferred");
-  const done = counted.filter(p=>p.status==="done").length;
-  const pct = counted.length ? Math.round(done/counted.length*100) : 0;
-  $("#ring-pct").textContent = pct+"%";
-  const C = 2*Math.PI*40;
-  $("#ring-fg").setAttribute("stroke-dashoffset", C*(1-pct/100));
-})();
-
-// foundation block
-(function(){
-  const f = FOUNDATION;
-  $("#foundation").innerHTML =
-    `<div class="pcard phase done" style="margin:0 0 18px;border-left:4px solid var(--done)">
-       <div class="phead" data-toggle>
-         <span style="font-size:18px">✅</span>
-         <span class="ttl">${f.title}<span class="status-pill s-done">已完成</span></span>
-         <span class="goal">项目启动前的基底构建</span>
-         <span class="chev">▶</span>
-       </div>
-       <div class="pbody"><div style="margin-top:14px"><h5>已落地</h5><ul>${f.items.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>
-     </div>`;
-})();
-
-// timeline
-(function(){
-  $("#timeline").innerHTML = PHASES.map(p=>`
-    <div class="phase ${p.status} ${p.status==='current'?'open':''}">
-      <div class="node">${p.status==='done'?'✓':p.id}</div>
-      <div class="pcard">
-        <div class="phead" data-toggle>
-          <span class="ttl">阶段 ${p.id} · ${p.title}${p.star?' <span class="status-pill" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa">★ 核心</span>':''}
-            <span class="status-pill s-${p.status}">${sLabel[p.status]}</span>${p.tasks&&p.tasks.length?` <span class="status-pill" style="background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe" title="TASKS.md 关联任务">${p.tasks.join(" · ")}</span>`:''}</span>
-          <span class="goal">${p.goal}</span>
-          <span class="chev">▶</span>
-        </div>
-        <div class="pbody">
-          ${p.note?`<div class="note">${p.note}</div>`:''}
-          <div class="grid2">
-            <div><h5>要做</h5><ul>${p.todo.map(t=>`<li>${t}</li>`).join("")}</ul></div>
-            <div><h5>通过标准</h5><ul class="gate">${p.gate.map(g=>`<li>${g}</li>`).join("")}</ul></div>
-          </div>
-        </div>
-      </div>
-    </div>`).join("");
-})();
-
-// core modules
-$("#core-mods").innerHTML = CORE_MODS.map(m=>`
-  <div class="mod"><div class="mn"><span>${m.n}</span><span class="st">${m.s}</span></div><div class="md">${m.d}</div></div>`).join("");
-
-// milestones
-const tType = {pivot:'<span class="tag-pivot">方向/决策</span>',foundation:'<span class="tag-foundation">基础落地</span>'};
-$("#milestones").innerHTML = MILESTONES.map(m=>`
-  <div class="mitem ${m.fresh?'fresh':''}">
-    <div class="mdate">${m.date}</div>
-    <div class="mcard">
-      <h4>${m.title} ${tType[m.type]||''}</h4>
-      <p>${m.body}</p>
-      ${m.ref?`<span class="ref">📄 ${m.ref}</span>`:''}
-    </div>
-  </div>`).join("");
-
-// 折叠交互
-document.addEventListener("click", e=>{
-  const h = e.target.closest("[data-toggle]");
-  if(!h) return;
-  h.closest(".phase").classList.toggle("open");
-});
-
-// 顶部导航高亮
-const navLinks = [...document.querySelectorAll("nav.sections a")];
-const secIds = navLinks.map(a=>a.getAttribute("href").slice(1));
-window.addEventListener("scroll", ()=>{
-  let cur = secIds[0];
-  for(const id of secIds){
-    const el = document.getElementById(id);
-    if(el && el.getBoundingClientRect().top <= 120) cur = id;
-  }
-  navLinks.forEach(a=>a.style.color = a.getAttribute("href")==="#"+cur ? "var(--ink)" : "");
-  navLinks.forEach(a=>a.style.background = a.getAttribute("href")==="#"+cur ? "rgba(255,152,0,0.1)" : "");
-}, {passive:true});
-</script>
-</body>
+            // 顶部导航高亮
+            const navLinks = [...document.querySelectorAll("nav.sections a")];
+            const secIds = navLinks.map(a=>a.getAttribute("href").slice(1));
+            window.addEventListener("scroll", ()=>{
+              let cur = secIds[0];
+              for(const id of secIds){
+                const el = document.getElementById(id);
+                if(el && el.getBoundingClientRect().top <= 120) cur = id;
+              }
+              navLinks.forEach(a=>a.style.color = a.getAttribute("href")==="#"+cur ? "var(--ink)" : "");
+              navLinks.forEach(a=>a.style.background = a.getAttribute("href")==="#"+cur ? "rgba(255,152,0,0.1)" : "");
+            }, {passive:true});
+        </script>
+    </body>
 </html>
