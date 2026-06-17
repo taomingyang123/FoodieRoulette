@@ -1,0 +1,224 @@
+/* diary.wxss - 美食日记列表 */
+
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  padding-bottom: 160rpx;
+}
+
+/* Header */
+.header-section {
+  padding: 128rpx 48rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.header-title {
+  font-size: 96rpx;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -2.4rpx;
+  line-height: 1;
+}
+
+.header-subtitle {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 日记列表 */
+.diary-list {
+  padding: 0 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.diary-card {
+  border-radius: 48rpx;
+  overflow: hidden;
+}
+
+.diary-image-wrap {
+  height: 400rpx;
+  overflow: hidden;
+}
+
+.diary-image {
+  width: 100%;
+  height: 100%;
+}
+
+.diary-content {
+  padding: 32rpx 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.diary-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.diary-date {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.diary-meal-tag {
+  background: rgba(255, 152, 0, 0.1);
+  border-radius: 9999px;
+  padding: 4rpx 16rpx;
+}
+
+.diary-meal-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.diary-note {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.diary-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8rpx;
+}
+
+.diary-delete {
+  padding: 8rpx 16rpx;
+}
+
+.diary-delete-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #E53935;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 48rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+/* 加载中 */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 80rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* FAB 按钮 */
+.fab-btn {
+  position: fixed;
+  bottom: 200rpx;
+  right: 48rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #914700, #f97f06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 32rpx rgba(145, 71, 0, 0.3);
+  z-index: 50;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  font-weight: 300;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 192rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 146rpx;
+  padding-bottom: 32rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 96rpx 96rpx 0 0;
+  box-shadow: 0 -16rpx 64rpx rgba(46, 47, 47, 0.06);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.nav-icon {
+  font-size: 48rpx;
+}
+
+.nav-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--faint);
+  letter-spacing: 2.2rpx;
+  text-transform: uppercase;
+}
+
+.nav-label--active {
+  color: #614100;
+}
+
+.nav-pill {
+  background: var(--gold);
+  border-radius: 9999px;
+  padding: 16rpx 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-pill-icon {
+  font-size: 40rpx;
+}

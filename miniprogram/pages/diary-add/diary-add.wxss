@@ -1,0 +1,185 @@
+/* diary-add.wxss - 新增美食日记 */
+
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+}
+
+/* 顶部导航 */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 48rpx 20rpx;
+  background: rgba(247, 246, 245, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.nav-back {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back-icon {
+  font-size: 44rpx;
+  color: var(--ink);
+  font-weight: 300;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.nav-placeholder {
+  width: 60rpx;
+}
+
+/* 主内容 */
+.main-content {
+  padding: 192rpx 48rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 48rpx;
+}
+
+/* 图片上传 */
+.upload-area {
+  width: 100%;
+  height: 400rpx;
+  background: #FFFFFF;
+  border: 4rpx dashed rgba(173, 173, 172, 0.3);
+  border-radius: 32rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-icon-wrap {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 9999px;
+  background: rgba(249, 127, 6, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-icon {
+  font-size: 50rpx;
+}
+
+.upload-label {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--amber);
+  margin-top: 24rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+
+/* 表单卡片 */
+.form-card {
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.form-label {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* 餐型选择 */
+.meal-types {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.meal-type {
+  padding: 16rpx 32rpx;
+  border-radius: 9999px;
+  background: #e8e8e7;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.meal-type--active {
+  background: var(--gold);
+  color: #614100;
+}
+
+/* 文本域 */
+.form-textarea {
+  background: #f1f1f0;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  min-height: 200rpx;
+}
+
+.form-textarea-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+  width: 100%;
+  height: 160rpx;
+}
+
+/* 提交按钮 */
+.submit-wrap {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 64rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(to right, #914700, #f97f06);
+  border-radius: 9999px;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 24rpx -16rpx rgba(249, 127, 6, 0.25);
+}
+
+.submit-btn--disabled {
+  opacity: 0.7;
+}
+
+.submit-text {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}

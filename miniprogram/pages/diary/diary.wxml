@@ -1,0 +1,65 @@
+<!--diary.wxml - 美食日记列表-->
+<view class="page-container">
+  <!-- Header -->
+  <view class="header-section">
+    <text class="header-title">美食日记</text>
+    <text class="header-subtitle">记录每一餐的美好时光</text>
+  </view>
+
+  <!-- 日记列表 -->
+  <view class="diary-list" wx:if="{{diaryList.length > 0}}">
+    <view class="diary-card glass-card shadow-soft"
+          wx:for="{{diaryList}}" wx:key="_id">
+      <!-- 日记图片 -->
+      <view class="diary-image-wrap" wx:if="{{item.image_url}}">
+        <image class="diary-image" src="{{item.image_url}}" mode="aspectFill"></image>
+      </view>
+      <!-- 日记内容 -->
+      <view class="diary-content">
+        <view class="diary-meta">
+          <text class="diary-date">{{item.record_date}}</text>
+          <view class="diary-meal-tag">
+            <text class="diary-meal-text">{{item.meal_type}}</text>
+          </view>
+        </view>
+        <text class="diary-note">{{item.note}}</text>
+        <view class="diary-actions">
+          <view class="diary-delete" catchtap="deleteDiary" data-id="{{item._id}}">
+            <text class="diary-delete-text">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!isLoading && diaryList.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-title">还没有日记</text>
+    <text class="empty-desc">记录你的美食时刻，留下美好回忆</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 新增按钮 -->
+  <view class="fab-btn" bindtap="goToAddDiary">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goToHome">
+      <text class="nav-icon">🏠</text>
+      <text class="nav-label">HOME</text>
+    </view>
+    <view class="nav-item nav-item--active">
+      <view class="nav-pill">
+        <text class="nav-pill-icon">📝</text>
+      </view>
+      <text class="nav-label nav-label--active">DIARY</text>
+    </view>
+  </view>
+</view>

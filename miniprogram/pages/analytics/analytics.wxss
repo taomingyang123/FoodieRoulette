@@ -1,0 +1,223 @@
+/* analytics.wxss - 数据分析 */
+
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
+  padding-bottom: 160rpx;
+}
+
+/* Header */
+.header-section {
+  padding: 128rpx 48rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.header-title {
+  font-size: 96rpx;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -2.4rpx;
+  line-height: 1;
+}
+
+.header-subtitle {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 画像卡片 */
+.profile-card {
+  margin: 0 48rpx;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.profile-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 1.2rpx;
+  text-transform: uppercase;
+}
+
+.profile-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-number {
+  font-size: 48rpx;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.stat-label {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 64rpx;
+  background: var(--line);
+}
+
+/* Section 卡片 */
+.section-card {
+  margin: 32rpx 48rpx 0;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* 标签 */
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-item {
+  background: rgba(255, 152, 0, 0.1);
+  border-radius: 9999px;
+  padding: 12rpx 24rpx;
+}
+
+.tag-text {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.tags-empty {
+  padding: 32rpx;
+  text-align: center;
+}
+
+.tags-empty-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+/* 口味偏好 */
+.pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.pref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.pref-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pref-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pref-count {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pref-bar {
+  height: 12rpx;
+  background: #f1f1f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.pref-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #914700, #f97f06);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 192rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 146rpx;
+  padding-bottom: 32rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 96rpx 96rpx 0 0;
+  box-shadow: 0 -16rpx 64rpx rgba(46, 47, 47, 0.06);
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.nav-icon {
+  font-size: 48rpx;
+}
+
+.nav-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--faint);
+  letter-spacing: 2.2rpx;
+  text-transform: uppercase;
+}
+
+.nav-label--active {
+  color: #614100;
+}
+
+.nav-pill {
+  background: var(--gold);
+  border-radius: 9999px;
+  padding: 16rpx 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-pill-icon {
+  font-size: 40rpx;
+}

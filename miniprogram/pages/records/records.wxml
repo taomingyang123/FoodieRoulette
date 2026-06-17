@@ -1,0 +1,59 @@
+<!--records.wxml - 点菜记录-->
+<view class="page-container">
+  <!-- Header -->
+  <view class="header-section">
+    <text class="header-title">点菜记录</text>
+    <text class="header-subtitle">回顾每一次用餐选择</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list" wx:if="{{recordList.length > 0}}">
+    <view class="record-card glass-card shadow-soft"
+          wx:for="{{recordList}}" wx:key="_id">
+      <view class="record-header">
+        <text class="record-date">{{item.meal_date}}</text>
+        <view class="record-meal-tag">
+          <text class="record-meal-text">{{item.meal_type}}</text>
+        </view>
+      </view>
+      <view class="record-dishes">
+        <text class="record-dish-name" wx:for="{{item.dish_names}}" wx:for-item="name" wx:key="*this">{{name}}</text>
+        <text class="record-dish-empty" wx:if="{{item.dish_names.length === 0}}">暂无菜品信息</text>
+      </view>
+      <view class="record-actions">
+        <view class="record-delete" catchtap="deleteRecord" data-id="{{item._id}}">
+          <text class="record-delete-text">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!isLoading && recordList.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-title">还没有记录</text>
+    <text class="empty-desc">去点菜页面选择菜品，开始记录吧</text>
+    <view class="empty-btn" bindtap="goToOrder">
+      <text class="empty-btn-text">去点菜</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goToHome">
+      <text class="nav-icon">🏠</text>
+      <text class="nav-label">HOME</text>
+    </view>
+    <view class="nav-item nav-item--active">
+      <view class="nav-pill">
+        <text class="nav-pill-icon">📋</text>
+      </view>
+      <text class="nav-label nav-label--active">RECORDS</text>
+    </view>
+  </view>
+</view>
