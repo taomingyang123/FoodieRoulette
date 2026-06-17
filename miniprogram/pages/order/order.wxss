@@ -37,9 +37,12 @@
   display: block;
 }
 
+.filter-scroll {
+  white-space: nowrap;
+}
+
 .filter-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   gap: 12rpx;
 }
 
@@ -62,12 +65,19 @@
   display: flex;
   flex-direction: column;
   gap: 20rpx;
+  margin-bottom: 32rpx;
 }
 
 .dish-item {
   background: var(--panel);
   display: flex;
   overflow: hidden;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.dish-item.selected {
+  border: 2rpx solid var(--primary);
 }
 
 .dish-image {
@@ -101,31 +111,186 @@
   overflow: hidden;
 }
 
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(255, 152, 0, 0.1);
+  padding: 4rpx 16rpx;
+}
+
+.dish-check {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon {
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+/* 随机加菜 */
+.random-section {
+  background: var(--panel);
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.random-controls {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.random-label {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.random-input {
+  width: 80rpx;
+  height: 60rpx;
+  background: var(--bg);
+  border-radius: 12rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.random-btn {
+  flex: 1;
+  background: var(--primary);
+  padding: 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* 临时加菜 */
+.manual-section {
+  background: var(--panel);
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.manual-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.manual-header .section-title {
+  margin-bottom: 0;
+}
+
+.toggle-icon {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.manual-form {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.manual-input {
+  height: 72rpx;
+  background: var(--bg);
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.manual-confirm {
+  background: var(--primary);
+  padding: 16rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 8rpx;
+}
+
+/* 已选菜品 */
+.selected-section {
+  margin-bottom: 32rpx;
+}
+
+.selected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.selected-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 152, 0, 0.1);
+  padding: 12rpx 20rpx;
+}
+
+.selected-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.remove-icon {
+  font-size: 28rpx;
+  color: var(--primary);
+  font-weight: 700;
+}
+
 /* 底部操作 */
 .bottom-actions {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  display: flex;
-  gap: 20rpx;
   padding: 24rpx 32rpx;
   padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
 }
 
-.action-btn {
-  flex: 1;
+.submit-btn {
+  width: 100%;
   background: var(--primary);
   padding: 24rpx;
   text-align: center;
-  font-size: 30rpx;
+  font-size: 32rpx;
   font-weight: 700;
   color: #FFFFFF;
-  transition: transform 0.2s ease;
-}
-
-.action-btn:active {
-  transform: scale(0.98);
 }
