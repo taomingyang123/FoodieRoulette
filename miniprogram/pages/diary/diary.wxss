@@ -102,7 +102,7 @@
 .diary-delete-text {
   font-size: 24rpx;
   font-weight: 500;
-  color: #E53935;
+  color: var(--danger);
 }
 
 /* 空状态 */

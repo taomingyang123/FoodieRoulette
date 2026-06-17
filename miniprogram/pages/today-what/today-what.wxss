@@ -237,7 +237,7 @@
 .quote-author {
   font-size: 24rpx;
   font-weight: 500;
-  color: #9d9d9c;
+  color: var(--faint);
   margin-top: 16rpx;
 }
 

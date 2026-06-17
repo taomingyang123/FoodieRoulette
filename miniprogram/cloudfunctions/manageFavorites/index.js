@@ -150,7 +150,7 @@ async function getFavoriteList(event, wxContext) {
   // 标签过滤
   if (tags && tags.length > 0) {
     dishQuery = dishQuery.where({
-      tags: _.elemMatch(tags)
+      tags: _.in(tags)
     })
   }
 

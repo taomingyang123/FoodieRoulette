@@ -1,5 +1,6 @@
 <!--dish-detail.wxml - 菜品详情-->
-<view class="container">
+<view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
+
   <!-- 菜品图片 -->
   <view class="dish-image-wrapper">
     <image class="dish-image" src="{{dish.cover_image || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>

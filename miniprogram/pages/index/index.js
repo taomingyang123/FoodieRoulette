@@ -89,10 +89,11 @@ Page({
     })
   },
 
-  // 跳转到热门
+  // 跳转到热门（暂未实现，提示用户）
   goToPopular: function () {
-    wx.navigateTo({
-      url: '/pages/popular/popular'
+    wx.showToast({
+      title: '热门功能开发中',
+      icon: 'none'
     })
   },
 

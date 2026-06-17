@@ -6,8 +6,7 @@ Page({
       name: '',
       description: '',
       cover_image: '',
-      tags: [],
-      steps: []
+      tags: []
     },
     tagList: [
       { name: '主菜', selected: false },
@@ -19,6 +18,10 @@ Page({
     ],
     stepText: '',
     isSubmitting: false
+  },
+
+  onLoad: function () {
+    initPageTheme(this)
   },
 
   // 菜品名称输入
@@ -64,13 +67,13 @@ Page({
       sizeType: ['compressed'],
       success: res => {
         const tempFilePath = res.tempFiles[0].tempFilePath
-        this.uploadImage(tempFilePath, 'cover_image')
+        this.uploadImage(tempFilePath)
       }
     })
   },
 
   // 上传图片到云存储
-  uploadImage: function (filePath, field) {
+  uploadImage: function (filePath) {
     wx.showLoading({ title: '上传中...' })
 
     const cloudPath = `dish-images/${Date.now()}-${Math.random().toString(36).substr(2, 9)}.jpg`
@@ -81,7 +84,7 @@ Page({
       success: res => {
         wx.hideLoading()
         this.setData({
-          [`formData.${field}`]: res.fileID
+          'formData.cover_image': res.fileID
         })
         wx.showToast({
           title: '上传成功',
@@ -99,38 +102,49 @@ Page({
     })
   },
 
-  // 添加步骤
-  addStep: function () {
-    const { steps } = this.data.formData
-    const newStep = {
-      step_num: steps.length + 1,
-      text: '',
-      image: ''
-    }
-    this.setData({
-      'formData.steps': [...steps, newStep]
-    })
-  },
-
-  // 移除步骤
-  removeStep: function (e) {
-    const index = e.currentTarget.dataset.index
-    const { steps } = this.data.formData
-    const newSteps = steps.filter((_, i) => i !== index)
-    // 重新编号
-    newSteps.forEach((step, i) => {
-      step.step_num = i + 1
-    })
-    this.setData({
-      'formData.steps': newSteps
-    })
-  },
-
   // 步骤文本输入
   onStepInput: function (e) {
-    const index = e.currentTarget.dataset.index
-    this.setData({
-      [`formData.steps[${index}].text`]: e.detail.value
+    this.setData({ stepText: e.detail.value })
+  },
+
+  // 选择步骤图片
+  chooseStepImage: function () {
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sourceType: ['album', 'camera'],
+      sizeType: ['compressed'],
+      success: res => {
+        const tempFilePath = res.tempFiles[0].tempFilePath
+        this.uploadStepImage(tempFilePath)
+      }
+    })
+  },
+
+  // 上传步骤图片
+  uploadStepImage: function (filePath) {
+    wx.showLoading({ title: '上传中...' })
+
+    const cloudPath = `dish-steps/${Date.now()}-${Math.random().toString(36).substr(2, 9)}.jpg`
+
+    wx.cloud.uploadFile({
+      cloudPath: cloudPath,
+      filePath: filePath,
+      success: res => {
+        wx.hideLoading()
+        wx.showToast({
+          title: '上传成功',
+          icon: 'success'
+        })
+      },
+      fail: err => {
+        wx.hideLoading()
+        console.error('上传失败:', err)
+        wx.showToast({
+          title: '上传失败',
+          icon: 'none'
+        })
+      }
     })
   },
 
@@ -146,66 +160,11 @@ Page({
     })
   },
 
-  // 跳转到新增菜品（自己）
-  goToAddDish: function () {
-    // 已在当前页面
-  },
-
   // 显示添加标签
   showAddTag: function () {
     wx.showToast({
       title: '自定义标签开发中',
       icon: 'none'
-    })
-  },
-
-  // 步骤文本输入
-  onStepInput: function (e) {
-    this.setData({ stepText: e.detail.value })
-  },
-
-  // 选择步骤图片
-  chooseStepImage: function (e) {
-    const index = e.currentTarget.dataset.index
-    wx.chooseMedia({
-      count: 1,
-      mediaType: ['image'],
-      sourceType: ['album', 'camera'],
-      sizeType: ['compressed'],
-      success: res => {
-        const tempFilePath = res.tempFiles[0].tempFilePath
-        this.uploadStepImage(tempFilePath, index)
-      }
-    })
-  },
-
-  // 上传步骤图片
-  uploadStepImage: function (filePath, index) {
-    wx.showLoading({ title: '上传中...' })
-
-    const cloudPath = `dish-steps/${Date.now()}-${Math.random().toString(36).substr(2, 9)}.jpg`
-
-    wx.cloud.uploadFile({
-      cloudPath: cloudPath,
-      filePath: filePath,
-      success: res => {
-        wx.hideLoading()
-        this.setData({
-          [`formData.steps[${index}].image`]: res.fileID
-        })
-        wx.showToast({
-          title: '上传成功',
-          icon: 'success'
-        })
-      },
-      fail: err => {
-        wx.hideLoading()
-        console.error('上传失败:', err)
-        wx.showToast({
-          title: '上传失败',
-          icon: 'none'
-        })
-      }
     })
   },
 
@@ -247,8 +206,7 @@ Page({
               name: '',
               description: '',
               cover_image: '',
-              tags: [],
-              steps: []
+              tags: []
             },
             tagList: tagList.map(tag => ({ ...tag, selected: false })),
             stepText: '',

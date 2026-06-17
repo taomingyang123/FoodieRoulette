@@ -237,7 +237,7 @@
 .tag-text {
   font-size: 28rpx;
   font-weight: 500;
-  color: #5b5c5b;
+  color: var(--muted);
 }
 
 .tag-item--active .tag-text {

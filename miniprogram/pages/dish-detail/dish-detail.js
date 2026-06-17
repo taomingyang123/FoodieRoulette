@@ -7,6 +7,7 @@ Page({
   },
 
   onLoad: function (options) {
+    initPageTheme(this)
     const dishId = options.id
     if (dishId) {
       this.loadDishDetail(dishId)

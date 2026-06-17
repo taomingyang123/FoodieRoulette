@@ -57,7 +57,7 @@ async function getRandomDish(event, wxContext) {
   // 按标签筛选
   if (tags && tags.length > 0) {
     query = query.where({
-      tags: _.elemMatch(tags)
+      tags: _.in(tags)
     })
   }
 
@@ -149,7 +149,7 @@ async function getDishList(event, wxContext) {
   // 按标签筛选
   if (tags && tags.length > 0) {
     query = query.where({
-      tags: _.elemMatch(tags)
+      tags: _.in(tags)
     })
   }
 

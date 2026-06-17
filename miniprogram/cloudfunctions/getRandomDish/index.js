@@ -11,7 +11,7 @@ exports.main = async (event, context) => {
 
   try {
     const db = cloud.database()
-    const collection = db.collection('dishes')
+    const collection = db.collection('gourmet_dishes')
 
     // 获取菜品总数
     const countResult = await collection.count()
