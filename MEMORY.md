@@ -19,3 +19,4 @@
 - **2026-06-17**：[260617-01-homepage-redesign.md](memory/260617-01-homepage-redesign.md) | Figma 设计稿全面对齐：首页、今天吃什么、点菜、新增菜品、私人菜单 5 个页面重构 + F07 私人菜单功能实现（收藏云函数 + 收藏页面）+ ROADMAP.html 修复。Phase 1 MVP 全部完成。
 - **2026-06-17**：[260617-02-phase2-content.md](memory/260617-02-phase2-content.md) | Phase 2 完成 + 个人中心 Figma 对齐：美食日记/点菜记录/数据分析（云函数 + 页面）+ 个人中心重构（头像卡片 + 分组菜单）+ 首页底部导航扩展为 4 项。Phase 2 全部完成。
 - **2026-06-17**：[260617-03-phase3-social.md](memory/260617-03-phase3-social.md) | Phase 3 社交与组织：manageOrganizations + manageMembers 云函数、组织管理页面（列表/创建/邀请/详情）、邀请码加入机制。Phase 3 全部完成。
+- **2026-06-17**：[260617-04-phase4-ux.md](memory/260617-04-phase4-ux.md) | Phase 4 体验优化：F12 深色模式（Bauhaus 风格，13 页面适配）、F13 交互动画（10+ 动画工具类）、F14 性能优化（懒加载、骨架屏）。项目 MVP 全部完成，14 个 F 任务 done。
