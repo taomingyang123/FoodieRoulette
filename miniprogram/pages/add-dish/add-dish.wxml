@@ -2,7 +2,7 @@
 <view class="page-container {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
   <!-- Header 区域（模糊背景） -->
   <view class="header-section">
-    <image class="header-bg" src="{{formData.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+    <image class="header-bg" src="{{formData.cover_image || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>
     <view class="header-overlay"></view>
     <view class="header-content">
       <view class="back-btn" bindtap="goBack">
@@ -19,7 +19,7 @@
   <view class="main-content">
     <!-- 主图上传区域 -->
     <view class="upload-area" bindtap="chooseImage">
-      <image class="upload-preview" wx:if="{{formData.cover_image}}" src="{{formData.cover_image}}" mode="aspectFill"></image>
+      <image class="upload-preview" wx:if="{{formData.cover_image}}" src="{{formData.cover_image}}" mode="aspectFill" lazy-load></image>
       <view class="upload-placeholder" wx:else>
         <view class="upload-icon-wrap">
           <text class="upload-icon">📷</text>

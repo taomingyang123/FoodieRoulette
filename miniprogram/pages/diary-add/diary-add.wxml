@@ -13,7 +13,7 @@
   <view class="main-content">
     <!-- 图片上传 -->
     <view class="upload-area" bindtap="chooseImage">
-      <image class="upload-preview" wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFill"></image>
+      <image class="upload-preview" wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFill" lazy-load></image>
       <view class="upload-placeholder" wx:else>
         <view class="upload-icon-wrap">
           <text class="upload-icon">📷</text>

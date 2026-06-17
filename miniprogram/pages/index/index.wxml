@@ -17,7 +17,7 @@
     <view class="bento-grid">
       <!-- 大卡片 - 今天吃什么 -->
       <view class="hero-card shadow-soft anim-tap" bindtap="goToTodayWhat">
-        <image class="hero-card-bg" src="/images/placeholder.png" mode="aspectFill"></image>
+        <image class="hero-card-bg" src="/images/placeholder.png" mode="aspectFill" lazy-load></image>
         <view class="hero-card-overlay"></view>
         <view class="hero-card-content">
           <view class="hero-card-badge">
@@ -64,7 +64,7 @@
 
       <view class="recommend-list">
         <view class="recommend-item glass-card shadow-soft anim-tap anim-fade-in" wx:for="{{recommendations}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}" style="animation-delay: {{index * 0.1}}s">
-          <image class="recommend-thumb" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <image class="recommend-thumb" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>
           <view class="recommend-info">
             <text class="recommend-name">{{item.name}}</text>
             <text class="recommend-desc">{{item.description}}</text>

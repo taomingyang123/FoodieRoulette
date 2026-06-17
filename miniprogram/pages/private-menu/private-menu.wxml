@@ -6,7 +6,7 @@
     <view class="profile-card glass-card">
       <view class="avatar-wrap">
         <view class="avatar-border">
-          <image class="avatar-image" src="{{userInfo.avatarUrl || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <image class="avatar-image" src="{{userInfo.avatarUrl || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>
         </view>
         <view class="avatar-edit" bindtap="editProfile">
           <text class="avatar-edit-icon">✏️</text>

@@ -2,7 +2,7 @@
 <view class="container">
   <!-- 菜品图片 -->
   <view class="dish-image-wrapper">
-    <image class="dish-image" src="{{dish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+    <image class="dish-image" src="{{dish.cover_image || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>
   </view>
 
   <!-- 菜品信息 -->
@@ -22,7 +22,7 @@
         <view class="step-num rounded-full">{{item.step_num}}</view>
         <view class="step-content">
           <text class="step-text">{{item.text}}</text>
-          <image class="step-image" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+          <image class="step-image" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load></image>
         </view>
       </view>
     </view>

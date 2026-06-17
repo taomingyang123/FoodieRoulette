@@ -222,3 +222,46 @@
 .nav-pill-icon {
   font-size: 40rpx;
 }
+
+/* 骨架屏 */
+.skeleton-list {
+  padding: 0 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.skeleton-card {
+  background: var(--panel);
+  border-radius: 48rpx;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-image {
+  height: 400rpx;
+  border-radius: 0;
+}
+
+.skeleton-content {
+  padding: 32rpx 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.skeleton-title {
+  height: 32rpx;
+  width: 200rpx;
+}
+
+.skeleton-text {
+  height: 28rpx;
+  width: 100%;
+}
+
+.skeleton-text-short {
+  height: 28rpx;
+  width: 60%;
+}

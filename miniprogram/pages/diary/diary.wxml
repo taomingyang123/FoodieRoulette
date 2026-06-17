@@ -6,13 +6,25 @@
     <text class="header-subtitle">记录每一餐的美好时光</text>
   </view>
 
+  <!-- 骨架屏加载 -->
+  <view class="skeleton-list" wx:if="{{isLoading && diaryList.length === 0}}">
+    <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="skeleton skeleton-image"></view>
+      <view class="skeleton-content">
+        <view class="skeleton skeleton-title"></view>
+        <view class="skeleton skeleton-text"></view>
+        <view class="skeleton skeleton-text-short"></view>
+      </view>
+    </view>
+  </view>
+
   <!-- 日记列表 -->
   <view class="diary-list" wx:if="{{diaryList.length > 0}}">
     <view class="diary-card glass-card shadow-soft anim-tap anim-fade-in"
           wx:for="{{diaryList}}" wx:key="_id">
       <!-- 日记图片 -->
       <view class="diary-image-wrap" wx:if="{{item.image_url}}">
-        <image class="diary-image" src="{{item.image_url}}" mode="aspectFill"></image>
+        <image class="diary-image" src="{{item.image_url}}" mode="aspectFill" lazy-load></image>
       </view>
       <!-- 日记内容 -->
       <view class="diary-content">

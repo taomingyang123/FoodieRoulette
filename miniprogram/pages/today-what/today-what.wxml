@@ -23,7 +23,7 @@
       <view class="bubble-inner">
         <!-- 圆形食物图 -->
         <view class="food-circle">
-          <image class="food-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <image class="food-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill" lazy-load></image>
         </view>
 
         <!-- 菜品信息 -->
