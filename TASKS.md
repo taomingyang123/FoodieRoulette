@@ -181,9 +181,16 @@
 #### F13 · 交互微动画优化
 - **行为**：优化全局交互微动画，包括页面切换过渡、卡片点击反馈、列表加载动画、按钮状态变化等，提升整体操作流畅感。
 - **验证**：页面切换有平滑过渡；卡片点击有 scale 反馈；列表加载有骨架屏或渐入动画；按钮状态变化有视觉反馈；所有动画不卡顿。
-- **状态**：todo
-- **进展**：
+- **状态**：done
+- **进展**：已完成
 - **证据**：
+  - app.wxss 新增 10+ 全局动画工具类（anim-tap/anim-btn/anim-fade-in/skeleton/anim-spin/anim-bounce 等）
+  - 首页：hero-card/action-card 添加 anim-tap，recommend-item 添加 anim-fade-in + stagger
+  - 今天吃什么：决策气泡 anim-fade-in，刷新按钮 anim-btn
+  - 点菜页：dish-item 添加 anim-tap + anim-fade-in + stagger
+  - 个人中心：menu-item 添加 anim-tap
+  - 日记/记录/收藏列表：添加 anim-tap + anim-fade-in
+  - 所有 submit/create/fab 按钮添加 anim-btn
 
 #### F14 · 性能优化与真机测试
 - **行为**：优化小程序性能，包括图片懒加载、云函数调用优化、列表分页加载、减少不必要的重渲染。在真机上完成全流程测试。
