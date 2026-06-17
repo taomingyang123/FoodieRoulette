@@ -1,7 +1,7 @@
 <!--today-what.wxml - 今天吃什么-->
 <view class="container">
   <!-- 大尺寸圆形卡片 -->
-  <view class="dish-card rounded-3xl shadow-card">
+  <view class="dish-card rounded-3xl shadow-card {{isAnimating ? 'card-exit' : 'card-enter'}}">
     <image class="dish-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
     <view class="dish-info">
       <text class="dish-name">{{currentDish.name || '加载中...'}}</text>
@@ -13,8 +13,8 @@
   </view>
 
   <!-- 换一个灵感按钮 -->
-  <view class="refresh-btn rounded-full" bindtap="refreshDish">
-    <text class="refresh-icon">🔄</text>
-    <text class="refresh-text">换一个灵感</text>
+  <view class="refresh-btn rounded-full {{isLoading ? 'loading' : ''}}" bindtap="refreshDish">
+    <text class="refresh-icon {{isLoading ? 'spin' : ''}}">🔄</text>
+    <text class="refresh-text">{{isLoading ? '换一个中...' : '换一个灵感'}}</text>
   </view>
 </view>
