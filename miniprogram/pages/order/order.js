@@ -330,5 +330,12 @@ Page({
     })
 
     this.updateFilteredDishes()
+  },
+
+  // 跳转到新增菜品
+  goToAddDish: function () {
+    wx.navigateTo({
+      url: '/pages/add-dish/add-dish'
+    })
   }
 })

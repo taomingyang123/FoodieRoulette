@@ -3,7 +3,8 @@
     "pages/index/index",
     "pages/today-what/today-what",
     "pages/order/order",
-    "pages/dish-detail/dish-detail"
+    "pages/dish-detail/dish-detail",
+    "pages/add-dish/add-dish"
   ],
   "window": {
     "backgroundTextStyle": "light",

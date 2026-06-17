@@ -76,6 +76,9 @@
 
   <!-- 底部操作 -->
   <view class="bottom-actions">
+    <view class="action-btn add-btn rounded-full" bindtap="goToAddDish">
+      <text>+ 新增菜品</text>
+    </view>
     <view class="action-btn submit-btn rounded-full" bindtap="submitOrder">
       <text>确认点单 ({{selectedDishes.length}})</text>
     </view>

@@ -1,0 +1,217 @@
+/* add-dish.wxss - 新增菜品详情 */
+
+.container {
+  padding: 32rpx;
+  padding-bottom: 180rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.required {
+  color: #E53935;
+}
+
+/* 图片上传 */
+.image-upload {
+  width: 100%;
+  height: 400rpx;
+  background: var(--panel);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-image {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.upload-icon {
+  font-size: 64rpx;
+}
+
+.upload-text {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+/* 表单输入 */
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background: var(--panel);
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.form-textarea {
+  width: 100%;
+  height: 200rpx;
+  background: var(--panel);
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+/* 标签选择 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-item {
+  padding: 12rpx 28rpx;
+  background: var(--panel);
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.2s ease;
+}
+
+.tag-item.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* 烹饪步骤 */
+.add-step-btn {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.step-item {
+  background: var(--panel);
+  padding: 24rpx;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.step-num {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.remove-step-btn {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #E53935;
+}
+
+.step-textarea {
+  width: 100%;
+  height: 150rpx;
+  background: var(--bg);
+  padding: 16rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+  margin-bottom: 16rpx;
+}
+
+.step-image-upload {
+  width: 100%;
+  height: 200rpx;
+  background: var(--bg);
+  border-radius: 16rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-image {
+  width: 100%;
+  height: 100%;
+}
+
+.step-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.step-image-icon {
+  font-size: 40rpx;
+}
+
+.step-image-text {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.empty-steps {
+  padding: 40rpx;
+  text-align: center;
+  background: var(--panel);
+  border-radius: 16rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+/* 提交按钮 */
+.submit-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--primary);
+  padding: 24rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.submit-btn.disabled {
+  opacity: 0.6;
+}
