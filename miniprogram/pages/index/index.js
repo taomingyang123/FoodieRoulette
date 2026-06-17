@@ -15,7 +15,8 @@ Page({
   onShow: function () {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({
-        selected: 0
+        selected: 0,
+        themeMode: this.data.themeMode || 'LIGHT'
       })
     }
   },
@@ -107,7 +108,7 @@ Page({
 
   // 跳转到个人中心/收藏
   goToProfile: function () {
-    wx.navigateTo({
+    wx.switchTab({
       url: '/pages/private-menu/private-menu'
     })
   },

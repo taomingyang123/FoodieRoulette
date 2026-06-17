@@ -50,19 +50,4 @@
     </view>
   </view>
 
-  <!-- 底部导航 -->
-  <view class="bottom-nav glass-card">
-    <view class="nav-item" bindtap="goToHome">
-      <view class="nav-icon-badge nav-icon-badge--active">
-        <text class="nav-icon">🏠</text>
-      </view>
-      <text class="nav-label nav-label--active">HOME</text>
-    </view>
-    <view class="nav-item">
-      <view class="nav-icon-badge">
-        <text class="nav-icon">👤</text>
-      </view>
-      <text class="nav-label">PROFILE</text>
-    </view>
-  </view>
 </view>

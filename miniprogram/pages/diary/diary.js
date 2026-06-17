@@ -101,7 +101,7 @@ Page({
 
   // 返回首页
   goToHome: function () {
-    wx.reLaunch({ url: '/pages/index/index' })
+    wx.switchTab({ url: '/pages/index/index' })
   },
 
   // 触底加载更多

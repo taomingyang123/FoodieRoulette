@@ -61,17 +61,4 @@
     <text class="fab-icon">+</text>
   </view>
 
-  <!-- 底部导航 -->
-  <view class="bottom-nav">
-    <view class="nav-item" bindtap="goToHome">
-      <text class="nav-icon">🏠</text>
-      <text class="nav-label">HOME</text>
-    </view>
-    <view class="nav-item nav-item--active">
-      <view class="nav-pill">
-        <text class="nav-pill-icon">📝</text>
-      </view>
-      <text class="nav-label nav-label--active">DIARY</text>
-    </view>
-  </view>
 </view>

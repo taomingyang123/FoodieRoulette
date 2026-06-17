@@ -20,3 +20,4 @@
 - **2026-06-17**：[260617-02-phase2-content.md](memory/260617-02-phase2-content.md) | Phase 2 完成 + 个人中心 Figma 对齐：美食日记/点菜记录/数据分析（云函数 + 页面）+ 个人中心重构（头像卡片 + 分组菜单）+ 首页底部导航扩展为 4 项。Phase 2 全部完成。
 - **2026-06-17**：[260617-03-phase3-social.md](memory/260617-03-phase3-social.md) | Phase 3 社交与组织：manageOrganizations + manageMembers 云函数、组织管理页面（列表/创建/邀请/详情）、邀请码加入机制。Phase 3 全部完成。
 - **2026-06-17**：[260617-04-phase4-ux.md](memory/260617-04-phase4-ux.md) | Phase 4 体验优化：F12 深色模式（Bauhaus 风格，13 页面适配）、F13 交互动画（10+ 动画工具类）、F14 性能优化（懒加载、骨架屏）。项目 MVP 全部完成，14 个 F 任务 done。
+- **2026-06-17**：[260617-05-global-tabbar.md](memory/260617-05-global-tabbar.md) | 全局公共底部导航重构：启用微信原生自定义 tabBar 并改为首页/我的双 Tab，将美食日记和点菜记录移回普通二级页面，移除各页面写死底栏，同步主题模式。

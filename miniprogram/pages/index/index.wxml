@@ -77,31 +77,4 @@
     </view>
   </view>
 
-  <!-- Bottom Navigation -->
-  <view class="bottom-nav glass-card">
-    <view class="nav-item nav-item--active">
-      <view class="nav-icon-badge nav-icon-badge--active">
-        <text class="nav-icon">🏠</text>
-      </view>
-      <text class="nav-label nav-label--active">HOME</text>
-    </view>
-    <view class="nav-item" bindtap="goToDiary">
-      <view class="nav-icon-badge">
-        <text class="nav-icon">📝</text>
-      </view>
-      <text class="nav-label">DIARY</text>
-    </view>
-    <view class="nav-item" bindtap="goToRecords">
-      <view class="nav-icon-badge">
-        <text class="nav-icon">📋</text>
-      </view>
-      <text class="nav-label">RECORDS</text>
-    </view>
-    <view class="nav-item" bindtap="goToProfile">
-      <view class="nav-icon-badge">
-        <text class="nav-icon">👤</text>
-      </view>
-      <text class="nav-label">PROFILE</text>
-    </view>
-  </view>
 </view>

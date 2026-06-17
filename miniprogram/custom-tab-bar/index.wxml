@@ -1,0 +1,16 @@
+<view class="bottom-nav glass-card {{themeMode === 'DARK' ? 'dark-mode' : ''}}">
+  <view wx:for="{{list}}" wx:key="index" class="nav-item" data-path="{{item.pagePath}}" data-index="{{index}}" bindtap="switchTab">
+    <block wx:if="{{selected === index}}">
+      <view class="nav-pill anim-tap">
+        <text class="nav-pill-icon">{{item.icon}}</text>
+      </view>
+      <text class="nav-label nav-label--active">{{item.text}}</text>
+    </block>
+    <block wx:else>
+      <view class="nav-icon-badge anim-tap">
+        <text class="nav-icon">{{item.icon}}</text>
+      </view>
+      <text class="nav-label">{{item.text}}</text>
+    </block>
+  </view>
+</view>

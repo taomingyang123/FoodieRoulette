@@ -24,5 +24,21 @@
   },
   "sitemapLocation": "sitemap.json",
   "cloud": true,
-  "style": "v2"
+  "style": "v2",
+  "tabBar": {
+    "custom": true,
+    "color": "#7A7E83",
+    "selectedColor": "#FF9800",
+    "backgroundColor": "#000000",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "HOME"
+      },
+      {
+        "pagePath": "pages/private-menu/private-menu",
+        "text": "PROFILE"
+      }
+    ]
+  }
 }

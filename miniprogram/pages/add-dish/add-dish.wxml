@@ -95,20 +95,4 @@
     </view>
   </view>
 
-  <!-- 底部导航 -->
-  <view class="bottom-nav glass-card">
-    <view class="nav-item" bindtap="goToHome">
-      <text class="nav-icon">🏠</text>
-      <text class="nav-label">HOME</text>
-    </view>
-    <view class="nav-item-center" bindtap="goToAddDish">
-      <view class="nav-center-btn">
-        <text class="nav-center-icon">+</text>
-      </view>
-    </view>
-    <view class="nav-item">
-      <text class="nav-icon">👤</text>
-      <text class="nav-label">PROFILE</text>
-    </view>
-  </view>
 </view>

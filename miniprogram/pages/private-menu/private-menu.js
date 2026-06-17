@@ -14,6 +14,15 @@ Page({
     this.loadUserInfo()
   },
 
+  onShow: function () {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({
+        selected: 1,
+        themeMode: this.data.themeMode || 'LIGHT'
+      })
+    }
+  },
+
   // 加载用户信息
   loadUserInfo: function () {
     // 尝试获取微信用户信息
@@ -89,6 +98,6 @@ Page({
 
   // 返回首页
   goToHome: function () {
-    wx.reLaunch({ url: '/pages/index/index' })
+    wx.switchTab({ url: '/pages/index/index' })
   }
 })
