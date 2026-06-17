@@ -1,74 +1,114 @@
 <!--add-dish.wxml - 新增菜品详情-->
-<view class="container">
-  <!-- 主图上传 -->
-  <view class="section">
-    <text class="section-title">菜品图片</text>
-    <view class="image-upload rounded-2xl" bindtap="chooseImage">
-      <image class="upload-image" wx:if="{{formData.cover_image}}" src="{{formData.cover_image}}" mode="aspectFill"></image>
+<view class="page-container">
+  <!-- Header 区域（模糊背景） -->
+  <view class="header-section">
+    <image class="header-bg" src="{{formData.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+    <view class="header-overlay"></view>
+    <view class="header-content">
+      <view class="back-btn" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <view class="header-text">
+        <text class="header-title">新增菜品</text>
+        <text class="header-subtitle">分享你的美食灵感</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- 主图上传区域 -->
+    <view class="upload-area" bindtap="chooseImage">
+      <image class="upload-preview" wx:if="{{formData.cover_image}}" src="{{formData.cover_image}}" mode="aspectFill"></image>
       <view class="upload-placeholder" wx:else>
-        <text class="upload-icon">📷</text>
-        <text class="upload-text">点击上传主图</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 菜品名称 -->
-  <view class="section">
-    <text class="section-title">菜品名称 <text class="required">*</text></text>
-    <input class="form-input rounded-xl" placeholder="请输入菜品名称" value="{{formData.name}}" bindinput="onNameInput" />
-  </view>
-
-  <!-- 菜品描述 -->
-  <view class="section">
-    <text class="section-title">菜品描述</text>
-    <textarea class="form-textarea rounded-xl" placeholder="请输入菜品描述" value="{{formData.description}}" bindinput="onDescInput" maxlength="200"></textarea>
-  </view>
-
-  <!-- 标签选择 -->
-  <view class="section">
-    <text class="section-title">标签</text>
-    <view class="tag-list">
-      <view class="tag-item rounded-full {{item.selected ? 'active' : ''}}"
-            wx:for="{{tagList}}" wx:key="name"
-            bindtap="toggleTag" data-index="{{index}}">
-        <text>{{item.name}}</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 烹饪步骤 -->
-  <view class="section">
-    <view class="section-header">
-      <text class="section-title">烹饪步骤</text>
-      <text class="add-step-btn" bindtap="addStep">+ 添加步骤</text>
-    </view>
-
-    <view class="steps-list">
-      <view class="step-item rounded-xl" wx:for="{{formData.steps}}" wx:key="step_num">
-        <view class="step-header">
-          <text class="step-num">步骤 {{item.step_num}}</text>
-          <text class="remove-step-btn" bindtap="removeStep" data-index="{{index}}">×</text>
+        <view class="upload-icon-wrap">
+          <text class="upload-icon">📷</text>
         </view>
-        <textarea class="step-textarea rounded-xl" placeholder="描述这个步骤" value="{{item.text}}" bindinput="onStepInput" data-index="{{index}}" maxlength="500"></textarea>
-        <view class="step-image-upload" bindtap="chooseStepImage" data-index="{{index}}">
-          <image class="step-image" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
-          <view class="step-image-placeholder" wx:else>
-            <text class="step-image-icon">📷</text>
-            <text class="step-image-text">上传步骤图（可选）</text>
+        <text class="upload-label">添加主图</text>
+        <text class="upload-hint">支持 JPG, PNG (最高 5MB)</text>
+      </view>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="form-card glass-card">
+      <!-- 菜品名称 -->
+      <view class="form-field">
+        <text class="form-label">菜品名称</text>
+        <view class="form-input">
+          <input class="form-input-text" placeholder="例如：法式煎鹅肝"
+                 value="{{formData.name}}" bindinput="onNameInput" />
+        </view>
+      </view>
+
+      <!-- 描述与灵感 -->
+      <view class="form-field">
+        <text class="form-label">描述与灵感</text>
+        <view class="form-textarea">
+          <textarea class="form-textarea-text" placeholder="这道菜背后的故事..."
+                    value="{{formData.description}}" bindinput="onDescInput" maxlength="200" />
+        </view>
+      </view>
+
+      <!-- 标签 -->
+      <view class="form-field">
+        <text class="form-label">标签</text>
+        <view class="tag-list">
+          <view class="tag-item {{item.selected ? 'tag-item--active' : ''}}"
+                wx:for="{{tagList}}" wx:key="name"
+                bindtap="toggleTag" data-index="{{index}}">
+            <text class="tag-text">{{item.name}}</text>
+          </view>
+          <view class="tag-add" bindtap="showAddTag">
+            <text class="tag-add-icon">+</text>
           </view>
         </view>
       </view>
     </view>
 
-    <view class="empty-steps" wx:if="{{formData.steps.length === 0}}">
-      <text class="empty-text">暂无步骤，点击上方"添加步骤"</text>
+    <!-- 烹饪步骤卡片 -->
+    <view class="form-card glass-card">
+      <view class="form-field-header">
+        <text class="form-label">烹饪步骤</text>
+        <view class="optional-badge">
+          <text class="optional-text">选填</text>
+        </view>
+      </view>
+
+      <view class="form-textarea">
+        <textarea class="form-textarea-text" placeholder="分步骤记录您的烹饪过程..."
+                  value="{{stepText}}" bindinput="onStepInput" maxlength="500" />
+      </view>
+
+      <!-- 步骤图上传 -->
+      <view class="step-upload" bindtap="chooseStepImage">
+        <text class="step-upload-icon">📷</text>
+        <text class="step-upload-text">上传食谱过程图</text>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-wrap">
+      <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitDish">
+        <text class="submit-icon">✓</text>
+        <text class="submit-text">{{isSubmitting ? '保存中...' : '保存至我的菜单'}}</text>
+      </view>
     </view>
   </view>
 
-  <!-- 提交按钮 -->
-  <view class="submit-section">
-    <view class="submit-btn rounded-full {{isSubmitting ? 'disabled' : ''}}" bindtap="submitDish">
-      <text>{{isSubmitting ? '提交中...' : '保存菜品'}}</text>
+  <!-- 底部导航 -->
+  <view class="bottom-nav glass-card">
+    <view class="nav-item" bindtap="goToHome">
+      <text class="nav-icon">🏠</text>
+      <text class="nav-label">HOME</text>
+    </view>
+    <view class="nav-item-center" bindtap="goToAddDish">
+      <view class="nav-center-btn">
+        <text class="nav-center-icon">+</text>
+      </view>
+    </view>
+    <view class="nav-item">
+      <text class="nav-icon">👤</text>
+      <text class="nav-label">PROFILE</text>
     </view>
   </view>
 </view>

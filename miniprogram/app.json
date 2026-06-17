@@ -4,7 +4,15 @@
     "pages/today-what/today-what",
     "pages/order/order",
     "pages/dish-detail/dish-detail",
-    "pages/add-dish/add-dish"
+    "pages/add-dish/add-dish",
+    "pages/private-menu/private-menu",
+    "pages/diary/diary",
+    "pages/diary-add/diary-add",
+    "pages/records/records",
+    "pages/analytics/analytics",
+    "pages/organization/organization",
+    "pages/organization-create/organization-create",
+    "pages/organization-invite/organization-invite"
   ],
   "window": {
     "backgroundTextStyle": "light",

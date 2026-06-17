@@ -1,53 +1,107 @@
 <!--index.wxml - 美食决策首页-->
-<view class="container">
-  <!-- 沉浸式 Header -->
-  <view class="header">
-    <view class="welcome">
-      <text class="greeting">{{greeting}}</text>
-      <text class="subtitle">今天想吃什么？</text>
+<view class="page-container">
+  <view class="main-content">
+    <!-- Hero Section -->
+    <view class="hero-section">
+      <view class="hero-title">
+        <text class="hero-title-line">我的美食</text>
+        <text class="hero-title-line">决策空间</text>
+      </view>
+      <view class="hero-subtitle">
+        <text class="hero-subtitle-text">探索今日最佳风味，让每一餐都成</text>
+        <text class="hero-subtitle-text">为一场艺术化的感官之旅。</text>
+      </view>
     </view>
-  </view>
 
-  <!-- 决策入口 - 今天吃什么 -->
-  <view class="decision-entry" bindtap="goToTodayWhat">
-    <view class="entry-card rounded-3xl shadow-card">
-      <view class="entry-icon">🍽️</view>
-      <text class="entry-title">今天吃什么</text>
-      <text class="entry-desc">让灵感决定</text>
-    </view>
-  </view>
-
-  <!-- 快速操作卡片 -->
-  <view class="quick-actions">
-    <view class="action-card rounded-2xl shadow-card" bindtap="goToOrder">
-      <view class="action-icon">📝</view>
-      <text class="action-title">点菜</text>
-      <text class="action-desc">浏览菜单</text>
-    </view>
-    <view class="action-card rounded-2xl shadow-card" bindtap="goToPopular">
-      <view class="action-icon">🔥</view>
-      <text class="action-title">热门</text>
-      <text class="action-desc">本周人气</text>
-    </view>
-  </view>
-
-  <!-- Chef's Choice 特别推荐 -->
-  <view class="section">
-    <view class="section-header">
-      <text class="section-title">Chef's Choice</text>
-      <text class="section-subtitle">特别推荐</text>
-    </view>
-    <view class="recommend-list">
-      <view class="recommend-card rounded-2xl shadow-card" wx:for="{{recommendations}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}">
-        <image class="recommend-image" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
-        <view class="recommend-info">
-          <text class="recommend-name">{{item.name}}</text>
-          <text class="recommend-desc">{{item.description}}</text>
-          <view class="recommend-tags">
-            <text class="tag rounded-full" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+    <!-- Bento Decision Grid -->
+    <view class="bento-grid">
+      <!-- 大卡片 - 今天吃什么 -->
+      <view class="hero-card shadow-soft" bindtap="goToTodayWhat">
+        <image class="hero-card-bg" src="/images/placeholder.png" mode="aspectFill"></image>
+        <view class="hero-card-overlay"></view>
+        <view class="hero-card-content">
+          <view class="hero-card-badge">
+            <text class="hero-card-badge-icon">🍴</text>
+            <text class="hero-card-badge-text">RECOMMENDED</text>
+          </view>
+          <text class="hero-card-title">今天吃什么</text>
+          <view class="hero-card-btn">
+            <text class="hero-card-btn-text">开启决策</text>
+            <text class="hero-card-btn-arrow">→</text>
           </view>
         </view>
       </view>
+
+      <!-- 小卡片 - 点菜 -->
+      <view class="action-card glass-card shadow-soft" bindtap="goToOrder">
+        <view class="action-card-icon action-card-icon--order">
+          <text class="action-card-emoji">🍴</text>
+        </view>
+        <view class="action-card-text">
+          <text class="action-card-title">点菜</text>
+          <text class="action-card-desc">浏览精选菜单</text>
+        </view>
+      </view>
+
+      <!-- 小卡片 - 热门 -->
+      <view class="action-card glass-card shadow-soft" bindtap="goToPopular">
+        <view class="action-card-icon action-card-icon--popular">
+          <text class="action-card-emoji">🔥</text>
+        </view>
+        <view class="action-card-text">
+          <text class="action-card-title">热门</text>
+          <text class="action-card-desc">本周人气之选</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Featured Section - 特别推荐 -->
+    <view class="featured-section">
+      <view class="section-header-row">
+        <text class="section-title">特别推荐</text>
+        <text class="section-link" bindtap="goToOrder">查看全部</text>
+      </view>
+
+      <view class="recommend-list">
+        <view class="recommend-item glass-card shadow-soft" wx:for="{{recommendations}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}">
+          <image class="recommend-thumb" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+          <view class="recommend-info">
+            <text class="recommend-name">{{item.name}}</text>
+            <text class="recommend-desc">{{item.description}}</text>
+            <view class="recommend-tags">
+              <text class="recommend-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom Navigation -->
+  <view class="bottom-nav glass-card">
+    <view class="nav-item nav-item--active">
+      <view class="nav-icon-badge nav-icon-badge--active">
+        <text class="nav-icon">🏠</text>
+      </view>
+      <text class="nav-label nav-label--active">HOME</text>
+    </view>
+    <view class="nav-item" bindtap="goToDiary">
+      <view class="nav-icon-badge">
+        <text class="nav-icon">📝</text>
+      </view>
+      <text class="nav-label">DIARY</text>
+    </view>
+    <view class="nav-item" bindtap="goToRecords">
+      <view class="nav-icon-badge">
+        <text class="nav-icon">📋</text>
+      </view>
+      <text class="nav-label">RECORDS</text>
+    </view>
+    <view class="nav-item" bindtap="goToProfile">
+      <view class="nav-icon-badge">
+        <text class="nav-icon">👤</text>
+      </view>
+      <text class="nav-label">PROFILE</text>
     </view>
   </view>
 </view>

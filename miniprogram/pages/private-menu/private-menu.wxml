@@ -1,0 +1,112 @@
+<!--private-menu.wxml - 个人中心-->
+<view class="page-container">
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- 用户头像卡片 -->
+    <view class="profile-card glass-card">
+      <view class="avatar-wrap">
+        <view class="avatar-border">
+          <image class="avatar-image" src="{{userInfo.avatarUrl || '/images/placeholder.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="avatar-edit" bindtap="editProfile">
+          <text class="avatar-edit-icon">✏️</text>
+        </view>
+      </view>
+      <text class="profile-name">{{userInfo.nickName || '美食家'}}</text>
+      <text class="profile-bio">{{userInfo.bio || '美食家 · 广州, 中国'}}</text>
+    </view>
+
+    <!-- 管理与个人资料 -->
+    <view class="menu-section">
+      <text class="menu-section-label">管理与个人资料</text>
+
+      <!-- 菜单组 1 -->
+      <view class="menu-group glass-card menu-card">
+        <view class="menu-item" bindtap="goToAnalytics">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--amber">
+              <text class="menu-icon-text">📊</text>
+            </view>
+            <text class="menu-item-text">我的数据</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="goToOrg">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--amber">
+              <text class="menu-icon-text">👥</text>
+            </view>
+            <text class="menu-item-text">我的组织</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="goToPrivateMenu">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--amber">
+              <text class="menu-icon-text">🍴</text>
+            </view>
+            <text class="menu-item-text">私人菜单</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 菜单组 2 -->
+      <view class="menu-group glass-card menu-card">
+        <view class="menu-item" bindtap="goToRecords">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--amber">
+              <text class="menu-icon-text">📋</text>
+            </view>
+            <text class="menu-item-text">点菜记录</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-item" bindtap="goToDiary">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--amber">
+              <text class="menu-icon-text">📝</text>
+            </view>
+            <text class="menu-item-text">美食日记</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 设置 -->
+      <view class="menu-group glass-card menu-card">
+        <view class="menu-item" bindtap="goToSettings">
+          <view class="menu-item-left">
+            <view class="menu-icon menu-icon--gray">
+              <text class="menu-icon-text">⚙️</text>
+            </view>
+            <text class="menu-item-text">设置</text>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-btn glass-card" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item" bindtap="goToHome">
+      <text class="nav-icon">🏠</text>
+      <text class="nav-label">HOME</text>
+    </view>
+    <view class="nav-item nav-item--active">
+      <view class="nav-pill">
+        <text class="nav-pill-icon">👤</text>
+      </view>
+      <text class="nav-label nav-label--active">PROFILE</text>
+    </view>
+  </view>
+</view>

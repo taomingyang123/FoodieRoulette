@@ -9,16 +9,14 @@ Page({
       steps: []
     },
     tagList: [
-      { name: '易烹饪', selected: false },
-      { name: '招牌菜', selected: false },
+      { name: '主菜', selected: false },
+      { name: '甜点', selected: false },
       { name: '素食', selected: false },
-      { name: '硬菜', selected: false },
-      { name: '家常菜', selected: false },
-      { name: '快手菜', selected: false },
-      { name: '下饭菜', selected: false },
-      { name: '汤品', selected: false },
-      { name: '甜点', selected: false }
+      { name: '辛辣', selected: false },
+      { name: '易烹饪', selected: false },
+      { name: '家常菜', selected: false }
     ],
+    stepText: '',
     isSubmitting: false
   },
 
@@ -135,6 +133,36 @@ Page({
     })
   },
 
+  // 返回
+  goBack: function () {
+    wx.navigateBack()
+  },
+
+  // 返回首页
+  goToHome: function () {
+    wx.reLaunch({
+      url: '/pages/index/index'
+    })
+  },
+
+  // 跳转到新增菜品（自己）
+  goToAddDish: function () {
+    // 已在当前页面
+  },
+
+  // 显示添加标签
+  showAddTag: function () {
+    wx.showToast({
+      title: '自定义标签开发中',
+      icon: 'none'
+    })
+  },
+
+  // 步骤文本输入
+  onStepInput: function (e) {
+    this.setData({ stepText: e.detail.value })
+  },
+
   // 选择步骤图片
   chooseStepImage: function (e) {
     const index = e.currentTarget.dataset.index
@@ -182,7 +210,7 @@ Page({
 
   // 提交菜品
   submitDish: function () {
-    const { formData, tagList, isSubmitting } = this.data
+    const { formData, tagList, stepText, isSubmitting } = this.data
 
     if (isSubmitting) return
 
@@ -197,6 +225,9 @@ Page({
 
     this.setData({ isSubmitting: true })
 
+    // 组装步骤数据
+    const steps = stepText.trim() ? [{ step_num: 1, text: stepText.trim(), image: '' }] : []
+
     wx.cloud.callFunction({
       name: 'manageDishes',
       data: {
@@ -205,7 +236,7 @@ Page({
         description: formData.description.trim(),
         cover_image: formData.cover_image,
         tags: formData.tags,
-        steps: formData.steps.filter(step => step.text.trim())
+        steps: steps
       },
       success: res => {
         if (res.result && res.result.code === 0) {
@@ -219,6 +250,7 @@ Page({
               steps: []
             },
             tagList: tagList.map(tag => ({ ...tag, selected: false })),
+            stepText: '',
             isSubmitting: false
           })
 

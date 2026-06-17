@@ -9,12 +9,30 @@ Page({
     const dishId = options.id
     if (dishId) {
       this.loadDishDetail(dishId)
+      this.checkFavorite(dishId)
     }
   },
 
   // 加载菜品详情
   loadDishDetail: function (dishId) {
-    // 模拟数据，后续对接云函数
+    wx.cloud.callFunction({
+      name: 'manageDishes',
+      data: { action: 'getDetail', dishId },
+      success: res => {
+        if (res.result && res.result.code === 0 && res.result.data) {
+          this.setData({ dish: res.result.data })
+        } else {
+          this.loadMockDetail(dishId)
+        }
+      },
+      fail: () => {
+        this.loadMockDetail(dishId)
+      }
+    })
+  },
+
+  // 模拟详情数据
+  loadMockDetail: function (dishId) {
     this.setData({
       dish: {
         _id: dishId,
@@ -31,14 +49,46 @@ Page({
     })
   },
 
+  // 检查是否已收藏
+  checkFavorite: function (dishId) {
+    wx.cloud.callFunction({
+      name: 'manageFavorites',
+      data: { action: 'check', dishId },
+      success: res => {
+        if (res.result && res.result.code === 0) {
+          this.setData({ isCollected: res.result.data.isFavorited })
+        }
+      }
+    })
+  },
+
   // 切换收藏状态
   toggleCollect: function () {
-    this.setData({
-      isCollected: !this.data.isCollected
-    })
-    wx.showToast({
-      title: this.data.isCollected ? '已收藏' : '已取消收藏',
-      icon: 'none'
-    })
+    const { dish, isCollected } = this.data
+    if (!dish._id) return
+
+    wx.vibrateShort({ type: 'light' })
+
+    if (isCollected) {
+      // 取消收藏
+      wx.cloud.callFunction({
+        name: 'manageFavorites',
+        data: { action: 'remove', dishId: dish._id },
+        success: () => {
+          this.setData({ isCollected: false })
+          wx.showToast({ title: '已取消收藏', icon: 'none' })
+        }
+      })
+    } else {
+      // 添加收藏
+      wx.cloud.callFunction({
+        name: 'manageFavorites',
+        data: { action: 'add', dishId: dish._id },
+        success: () => {
+          this.setData({ isCollected: true })
+          wx.showToast({ title: '已收藏', icon: 'success' })
+        }
+      })
+    }
   }
 })

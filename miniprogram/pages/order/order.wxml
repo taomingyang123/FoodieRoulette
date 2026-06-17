@@ -1,86 +1,101 @@
 <!--order.wxml - 点菜流程-->
-<view class="container">
-  <view class="header">
-    <text class="title">点菜</text>
-    <text class="subtitle">快速点餐流程</text>
+<view class="page-container">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <text class="nav-title">点菜详情</text>
+    <view class="nav-more">
+      <text class="nav-more-icon">•••</text>
+    </view>
   </view>
 
-  <!-- 筛选区域 -->
-  <view class="filter-section rounded-2xl shadow-card">
-    <text class="filter-title">筛选条件</text>
-    <scroll-view scroll-x class="filter-scroll">
-      <view class="filter-tags">
-        <text class="filter-tag rounded-full {{selectedTag === item ? 'active' : ''}}"
-              wx:for="{{tags}}" wx:key="*this"
-              bindtap="onTagTap" data-tag="{{item}}">{{item}}</text>
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- Header 卡片 - 我们的家 -->
+    <view class="header-card">
+      <text class="header-subtitle">点菜与提交</text>
+      <text class="header-title">我们的家</text>
+      <text class="header-desc">在菜单里选择菜品，支持随机加菜。也可以把临时新增菜品写入组织里一起提交。</text>
+
+      <!-- Tab 按钮 -->
+      <view class="tab-bar">
+        <view class="tab-btn {{activeTab === 'dish' ? 'tab-btn--active' : ''}}" bindtap="switchTab" data-tab="dish">菜品库</view>
+        <view class="tab-btn {{activeTab === 'restaurant' ? 'tab-btn--active' : ''}}" bindtap="switchTab" data-tab="restaurant">餐厅库</view>
+        <view class="tab-btn {{activeTab === 'menu' ? 'tab-btn--active' : ''}}" bindtap="switchTab" data-tab="menu">菜单</view>
       </view>
-    </scroll-view>
-  </view>
 
-  <!-- 菜品列表 -->
-  <view class="dish-list">
-    <view class="dish-item rounded-2xl shadow-card {{item.isSelected ? 'selected' : ''}}"
-          wx:for="{{filteredDishes}}" wx:key="_id"
-          bindtap="toggleDish" data-id="{{item._id}}">
-      <image class="dish-image" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
-      <view class="dish-info">
-        <text class="dish-name">{{item.name}}</text>
-        <text class="dish-desc">{{item.description}}</text>
-        <view class="dish-tags">
-          <text class="tag rounded-full" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      <!-- 菜单菜品区域 -->
+      <view class="section-header">
+        <text class="section-title">菜单菜品</text>
+      </view>
+      <text class="section-desc">勾选菜单里的菜品，随机加菜时不含重复。</text>
+
+      <!-- 随机加菜控制 -->
+      <view class="random-controls">
+        <text class="random-label">随机加菜数量</text>
+        <view class="random-input">
+          <input class="random-input-text" type="number" value="{{randomCount}}" bindinput="onRandomCountChange" />
+        </view>
+        <view class="random-btn" bindtap="randomAdd">
+          <text class="random-btn-icon">✕</text>
+          <text class="random-btn-text">随机加菜</text>
         </view>
       </view>
-      <view class="dish-check" wx:if="{{item.isSelected}}">
-        <text class="check-icon">✓</text>
+
+      <!-- 菜品列表 -->
+      <view class="dish-list">
+        <view class="dish-item {{item.isSelected ? 'dish-item--selected' : ''}}"
+              wx:for="{{filteredDishes}}" wx:key="_id"
+              bindtap="toggleDish" data-id="{{item._id}}">
+          <view class="dish-info">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-desc">{{item.description}}</text>
+          </view>
+          <view class="dish-checkbox {{item.isSelected ? 'dish-checkbox--checked' : ''}}">
+            <text class="dish-check-icon" wx:if="{{item.isSelected}}">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- + 新增菜品按钮 -->
+      <view class="add-dish-btn" bindtap="goToAddDish">
+        <text class="add-dish-btn-icon">+</text>
+        <text class="add-dish-btn-text">新增菜品</text>
+      </view>
+    </view>
+
+    <!-- 临时新增菜品区域 -->
+    <view class="temp-section">
+      <text class="temp-title">临时新增菜品</text>
+
+      <view class="temp-field">
+        <text class="temp-label">名称</text>
+        <view class="temp-input">
+          <input class="temp-input-text" placeholder="例如：临时加一份炒面"
+                 value="{{manualDishName}}" bindinput="onManualNameInput" />
+        </view>
+      </view>
+
+      <view class="temp-field">
+        <text class="temp-label">说明</text>
+        <view class="temp-textarea">
+          <textarea class="temp-textarea-text" placeholder="可填写做法或备注"
+                    value="{{manualDishDesc}}" bindinput="onManualDescInput" maxlength="200" />
+        </view>
+      </view>
+
+      <view class="temp-confirm-btn" bindtap="confirmManualAdd">
+        <text class="temp-confirm-text">确认添加</text>
       </view>
     </view>
   </view>
 
-  <!-- 随机加菜 -->
-  <view class="random-section rounded-2xl shadow-card">
-    <text class="section-title">随机加菜</text>
-    <view class="random-controls">
-      <text class="random-label">数量：</text>
-      <input class="random-input" type="number" value="{{randomCount}}" bindinput="onRandomCountChange" />
-      <view class="random-btn rounded-full" bindtap="randomAdd">
-        <text>🎲 随机加菜</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 临时加菜 -->
-  <view class="manual-section rounded-2xl shadow-card">
-    <view class="manual-header" bindtap="toggleManualInput">
-      <text class="section-title">临时加菜</text>
-      <text class="toggle-icon">{{showManualInput ? '−' : '+'}}</text>
-    </view>
-    <view class="manual-form" wx:if="{{showManualInput}}">
-      <input class="manual-input" placeholder="菜名" value="{{manualDishName}}" bindinput="onManualNameInput" />
-      <input class="manual-input" placeholder="描述（可选）" value="{{manualDishDesc}}" bindinput="onManualDescInput" />
-      <view class="manual-confirm rounded-full" bindtap="confirmManualAdd">
-        <text>确认添加</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 已选菜品 -->
-  <view class="selected-section" wx:if="{{selectedDishes.length > 0}}">
-    <text class="section-title">已选菜品 ({{selectedDishes.length}})</text>
-    <view class="selected-list">
-      <view class="selected-item rounded-full" wx:for="{{selectedDishes}}" wx:key="_id">
-        <text class="selected-name">{{item.name}}</text>
-        <text class="remove-icon" bindtap="removeSelectedDish" data-id="{{item._id}}">×</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- 底部操作 -->
-  <view class="bottom-actions">
-    <view class="action-btn add-btn rounded-full" bindtap="goToAddDish">
-      <text>+ 新增菜品</text>
-    </view>
-    <view class="action-btn submit-btn rounded-full" bindtap="submitOrder">
-      <text>确认点单 ({{selectedDishes.length}})</text>
+  <!-- 底部提交按钮 -->
+  <view class="bottom-submit">
+    <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitOrder">
+      <text class="submit-btn-text">提交点菜单 ({{selectedDishes.length}})</text>
     </view>
   </view>
 </view>

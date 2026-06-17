@@ -1,307 +1,370 @@
 /* order.wxss - 点菜流程 */
 
-.container {
-  padding: 32rpx;
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f7f6f5, #f7f6f5);
   padding-bottom: 180rpx;
 }
 
-.header {
-  padding: 32rpx 0;
+/* ============ 顶部导航栏 ============ */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 48rpx 20rpx;
+  background: rgba(247, 246, 245, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
 }
 
-.title {
+.nav-back, .nav-more {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back-icon {
   font-size: 44rpx;
-  font-weight: 800;
   color: var(--ink);
+  font-weight: 300;
 }
 
-.subtitle {
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--amber);
+  letter-spacing: -0.9rpx;
+}
+
+.nav-more-icon {
+  font-size: 36rpx;
+  color: var(--ink);
+  letter-spacing: 4rpx;
+}
+
+/* ============ 主内容 ============ */
+.main-content {
+  padding: 192rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 64rpx;
+}
+
+/* ============ Header 卡片 ============ */
+.header-card {
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  box-shadow: 0 16rpx 32rpx rgba(46, 47, 47, 0.04);
+}
+
+.header-subtitle {
   font-size: 28rpx;
+  font-weight: 500;
   color: var(--muted);
-  margin-top: 8rpx;
-  display: block;
 }
 
-/* 筛选区域 */
-.filter-section {
-  background: var(--panel);
-  padding: 24rpx;
-  margin-bottom: 32rpx;
-}
-
-.filter-title {
-  font-size: 28rpx;
-  font-weight: 700;
+.header-title {
+  font-size: 60rpx;
+  font-weight: 500;
   color: var(--ink);
-  margin-bottom: 16rpx;
-  display: block;
 }
 
-.filter-scroll {
+.header-desc {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.625;
+  margin-top: 14rpx;
+}
+
+/* Tab 按钮 */
+.tab-bar {
+  display: flex;
+  gap: 24rpx;
+  overflow-x: auto;
+  padding: 40rpx 0 16rpx;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  padding: 16rpx 40rpx;
+  border-radius: 9999px;
+  font-size: 28rpx;
+  font-weight: 500;
+  background: #e8e8e7;
+  color: var(--ink);
+  text-align: center;
+}
+
+.tab-btn--active {
+  background: var(--gold);
+  color: #614100;
+}
+
+/* Section */
+.section-header {
+  padding-top: 40rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.section-desc {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 24rpx;
+}
+
+/* 随机加菜控制 */
+.random-controls {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  margin-top: 24rpx;
+}
+
+.random-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.filter-tags {
-  display: inline-flex;
-  gap: 12rpx;
+.random-input {
+  background: #e8e8e7;
+  border-radius: 64rpx;
+  padding: 16rpx 24rpx;
+  min-width: 160rpx;
+  text-align: center;
 }
 
-.filter-tag {
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--bg);
-  padding: 12rpx 24rpx;
-  transition: all 0.2s ease;
+.random-input-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+  width: 100%;
 }
 
-.filter-tag.active {
-  color: #FFFFFF;
-  background: var(--primary);
+.random-btn {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #e2e2e1;
+  border-radius: 64rpx;
+  padding: 16rpx 32rpx;
+  margin-left: auto;
+}
+
+.random-btn-icon {
+  font-size: 18rpx;
+  color: var(--ink);
+}
+
+.random-btn-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 /* 菜品列表 */
 .dish-list {
   display: flex;
   flex-direction: column;
-  gap: 20rpx;
-  margin-bottom: 32rpx;
+  gap: 32rpx;
+  margin-top: 40rpx;
 }
 
 .dish-item {
-  background: var(--panel);
   display: flex;
-  overflow: hidden;
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.dish-item.selected {
-  border: 2rpx solid var(--primary);
-}
-
-.dish-image {
-  width: 160rpx;
-  height: 160rpx;
-  flex-shrink: 0;
-  background: var(--bg);
+  gap: 28rpx;
+  align-items: center;
+  background: #f7f6f5;
+  padding: 32rpx;
+  border-radius: 32rpx;
 }
 
 .dish-info {
   flex: 1;
-  padding: 20rpx;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 8rpx;
 }
 
 .dish-name {
-  font-size: 30rpx;
-  font-weight: 700;
+  font-size: 32rpx;
+  font-weight: 500;
   color: var(--ink);
 }
 
 .dish-desc {
-  font-size: 24rpx;
+  font-size: 28rpx;
+  font-weight: 500;
   color: var(--muted);
-  margin-top: 8rpx;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.dish-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8rpx;
-  margin-top: 12rpx;
-}
-
-.tag {
-  font-size: 22rpx;
-  font-weight: 600;
-  color: var(--primary);
-  background: rgba(255, 152, 0, 0.1);
-  padding: 4rpx 16rpx;
-}
-
-.dish-check {
-  position: absolute;
-  top: 16rpx;
-  right: 16rpx;
-  width: 40rpx;
-  height: 40rpx;
-  background: var(--primary);
-  border-radius: 50%;
+.dish-checkbox {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 12rpx;
+  border: 4rpx solid var(--amber);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.check-icon {
-  color: #FFFFFF;
-  font-size: 24rpx;
-  font-weight: 700;
+.dish-checkbox--checked {
+  background: var(--amber);
 }
 
-/* 随机加菜 */
-.random-section {
-  background: var(--panel);
-  padding: 24rpx;
-  margin-bottom: 32rpx;
-}
-
-.section-title {
+.dish-check-icon {
   font-size: 28rpx;
+  color: #FFFFFF;
   font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 16rpx;
-  display: block;
 }
 
-.random-controls {
+/* 新增菜品按钮 */
+.add-dish-btn {
   display: flex;
   align-items: center;
-  gap: 16rpx;
-}
-
-.random-label {
-  font-size: 26rpx;
-  color: var(--muted);
-}
-
-.random-input {
-  width: 80rpx;
-  height: 60rpx;
-  background: var(--bg);
-  border-radius: 12rpx;
-  text-align: center;
-  font-size: 28rpx;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.random-btn {
-  flex: 1;
-  background: var(--primary);
-  padding: 16rpx;
-  text-align: center;
-  font-size: 28rpx;
-  font-weight: 700;
-  color: #FFFFFF;
-}
-
-/* 临时加菜 */
-.manual-section {
-  background: var(--panel);
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 32rpx;
   padding: 24rpx;
-  margin-bottom: 32rpx;
+  border: 2rpx dashed var(--faint);
+  border-radius: 32rpx;
 }
 
-.manual-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.manual-header .section-title {
-  margin-bottom: 0;
-}
-
-.toggle-icon {
+.add-dish-btn-icon {
   font-size: 36rpx;
+  color: var(--primary);
   font-weight: 700;
+}
+
+.add-dish-btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
   color: var(--primary);
 }
 
-.manual-form {
-  margin-top: 20rpx;
+/* ============ 临时新增菜品 ============ */
+.temp-section {
+  background: #f1f1f0;
+  border-radius: 48rpx;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  box-shadow: 0 8rpx 16rpx rgba(46, 47, 47, 0.02);
+}
+
+.temp-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.temp-field {
   display: flex;
   flex-direction: column;
   gap: 16rpx;
 }
 
-.manual-input {
-  height: 72rpx;
-  background: var(--bg);
-  border-radius: 12rpx;
-  padding: 0 20rpx;
+.temp-label {
   font-size: 28rpx;
+  font-weight: 500;
   color: var(--ink);
 }
 
-.manual-confirm {
-  background: var(--primary);
-  padding: 16rpx;
+.temp-input {
+  background: #e8e8e7;
+  border-radius: 64rpx;
+  padding: 28rpx 32rpx;
+}
+
+.temp-input-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+  width: 100%;
+}
+
+.temp-textarea {
+  background: #e8e8e7;
+  border-radius: 64rpx;
+  padding: 24rpx 32rpx;
+  min-height: 200rpx;
+}
+
+.temp-textarea-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+  width: 100%;
+  height: 160rpx;
+}
+
+.temp-confirm-btn {
+  background: #e2e2e1;
+  border-radius: 9999px;
+  padding: 24rpx;
   text-align: center;
+}
+
+.temp-confirm-text {
   font-size: 28rpx;
-  font-weight: 700;
-  color: #FFFFFF;
-  margin-top: 8rpx;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-/* 已选菜品 */
-.selected-section {
-  margin-bottom: 32rpx;
-}
-
-.selected-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  margin-top: 16rpx;
-}
-
-.selected-item {
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-  background: rgba(255, 152, 0, 0.1);
-  padding: 12rpx 20rpx;
-}
-
-.selected-name {
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.remove-icon {
-  font-size: 28rpx;
-  color: var(--primary);
-  font-weight: 700;
-}
-
-/* 底部操作 */
-.bottom-actions {
+/* ============ 底部提交按钮 ============ */
+.bottom-submit {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  display: flex;
-  gap: 20rpx;
-  padding: 24rpx 32rpx;
-  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-}
-
-.action-btn {
-  flex: 1;
-  padding: 24rpx;
-  text-align: center;
-  font-size: 30rpx;
-  font-weight: 700;
-}
-
-.add-btn {
-  background: var(--panel);
-  color: var(--primary);
-  border: 2rpx solid var(--primary);
+  padding: 48rpx;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
 }
 
 .submit-btn {
-  background: var(--primary);
+  background: linear-gradient(to right, #914700, #f97f06);
+  border-radius: 9999px;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 24rpx -16rpx rgba(249, 127, 6, 0.25);
+}
+
+.submit-btn--disabled {
+  opacity: 0.7;
+}
+
+.submit-btn-text {
+  font-size: 36rpx;
+  font-weight: 500;
   color: #FFFFFF;
 }

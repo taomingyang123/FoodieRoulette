@@ -54,24 +54,27 @@ Page({
     const mockDishes = [
       {
         _id: 'mock_1',
-        name: '番茄炒蛋',
-        description: '经典家常菜，酸甜可口',
+        name: '日式豚骨拉面',
+        description: '细腻浓郁的高汤搭配劲道面条，抚慰疲惫的身心。',
         cover_image: '/images/placeholder.png',
-        tags: ['易烹饪', '家常菜']
+        tags: ['日料', '面食'],
+        flavor: '浓郁 • 温暖'
       },
       {
         _id: 'mock_2',
-        name: '红烧肉',
-        description: '入口即化的经典硬菜',
+        name: '番茄炒蛋',
+        description: '经典家常菜，酸甜可口，简单却温暖。',
         cover_image: '/images/placeholder.png',
-        tags: ['招牌菜', '硬菜']
+        tags: ['家常菜', '易烹饪'],
+        flavor: '酸甜 • 家常'
       },
       {
         _id: 'mock_3',
-        name: '清炒时蔬',
-        description: '清淡爽口的健康选择',
+        name: '炭火和牛烧鸟',
+        description: '来自备长炭的极度诱惑，肉香四溢。',
         cover_image: '/images/placeholder.png',
-        tags: ['易烹饪', '素食']
+        tags: ['烧烤', '硬菜'],
+        flavor: '炭香 • 浓郁'
       }
     ]
     const randomIndex = Math.floor(Math.random() * mockDishes.length)
@@ -94,5 +97,10 @@ Page({
       this.getRandomDish()
       this.setData({ isAnimating: false })
     }, 300)
+  },
+
+  // 返回首页
+  goToHome: function () {
+    wx.navigateBack()
   }
 })

@@ -10,7 +10,9 @@ Page({
     showManualInput: false,
     manualDishName: '',
     manualDishDesc: '',
-    isLoading: false
+    isLoading: false,
+    activeTab: 'dish',
+    isSubmitting: false
   },
 
   onLoad: function () {
@@ -276,7 +278,9 @@ Page({
 
   // 结算
   submitOrder: function () {
-    const { selectedDishes } = this.data
+    const { selectedDishes, isSubmitting } = this.data
+
+    if (isSubmitting) return
 
     if (selectedDishes.length === 0) {
       wx.showToast({
@@ -286,25 +290,31 @@ Page({
       return
     }
 
-    // 保存点单记录
+    this.setData({ isSubmitting: true })
+
+    const today = new Date()
+    const meal_date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+    // 保存点菜记录到 gourmet_order_records
     wx.cloud.callFunction({
-      name: 'manageDishes',
+      name: 'manageOrderRecords',
       data: {
         action: 'add',
-        name: selectedDishes.map(d => d.name).join('、'),
-        description: `包含 ${selectedDishes.length} 道菜`,
-        tags: ['点单记录']
+        dish_ids: selectedDishes.map(d => d._id),
+        meal_date,
+        meal_type: 'DINNER'
       },
       success: res => {
+        this.setData({ isSubmitting: false })
         wx.showToast({
           title: '点单成功',
           icon: 'success'
         })
-        // 清空选中状态
         this.clearSelection()
       },
       fail: err => {
-        console.error('保存点单记录失败:', err)
+        console.error('保存点菜记录失败:', err)
+        this.setData({ isSubmitting: false })
         wx.showToast({
           title: '点单成功',
           icon: 'success'
@@ -337,5 +347,16 @@ Page({
     wx.navigateTo({
       url: '/pages/add-dish/add-dish'
     })
+  },
+
+  // 返回上一页
+  goBack: function () {
+    wx.navigateBack()
+  },
+
+  // 切换 Tab
+  switchTab: function (e) {
+    const tab = e.currentTarget.dataset.tab
+    this.setData({ activeTab: tab })
   }
 })

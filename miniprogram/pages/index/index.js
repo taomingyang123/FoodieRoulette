@@ -3,12 +3,10 @@ const app = getApp()
 
 Page({
   data: {
-    greeting: '欢迎回来',
     recommendations: []
   },
 
   onLoad: function () {
-    this.setGreeting()
     this.loadRecommendations()
   },
 
@@ -18,30 +16,6 @@ Page({
         selected: 0
       })
     }
-  },
-
-  // 设置问候语
-  setGreeting: function () {
-    const hour = new Date().getHours()
-    let greeting = '欢迎回来'
-
-    if (hour < 6) {
-      greeting = '夜深了'
-    } else if (hour < 9) {
-      greeting = '早上好'
-    } else if (hour < 12) {
-      greeting = '上午好'
-    } else if (hour < 14) {
-      greeting = '中午好'
-    } else if (hour < 18) {
-      greeting = '下午好'
-    } else if (hour < 22) {
-      greeting = '晚上好'
-    } else {
-      greeting = '夜深了'
-    }
-
-    this.setData({ greeting })
   },
 
   // 加载推荐菜品（从云函数获取）
@@ -74,24 +48,24 @@ Page({
     const mockData = [
       {
         _id: 'mock_1',
-        name: '番茄炒蛋',
-        description: '经典家常菜，酸甜可口',
+        name: '旬味之选 · 樱花虾拌饭',
+        description: '季节限定，清新自然的味觉体验',
         cover_image: '/images/placeholder.png',
-        tags: ['易烹饪', '家常菜']
+        tags: ["CHEF'S CHOICE"]
       },
       {
         _id: 'mock_2',
-        name: '红烧肉',
-        description: '入口即化的经典硬菜',
+        name: '炭火和牛 · 顶级烧鸟',
+        description: '来自备长炭的极度诱惑',
         cover_image: '/images/placeholder.png',
-        tags: ['招牌菜', '硬菜']
+        tags: ['HOT TREND']
       },
       {
         _id: 'mock_3',
-        name: '清炒时蔬',
-        description: '清淡爽口的健康选择',
+        name: '番茄炒蛋',
+        description: '经典家常菜，酸甜可口',
         cover_image: '/images/placeholder.png',
-        tags: ['易烹饪', '素食']
+        tags: ['家常菜']
       }
     ]
     this.setData({
@@ -125,6 +99,34 @@ Page({
     const dishId = e.currentTarget.dataset.id
     wx.navigateTo({
       url: `/pages/dish-detail/dish-detail?id=${dishId}`
+    })
+  },
+
+  // 跳转到个人中心/收藏
+  goToProfile: function () {
+    wx.navigateTo({
+      url: '/pages/private-menu/private-menu'
+    })
+  },
+
+  // 跳转到美食日记
+  goToDiary: function () {
+    wx.navigateTo({
+      url: '/pages/diary/diary'
+    })
+  },
+
+  // 跳转到点菜记录
+  goToRecords: function () {
+    wx.navigateTo({
+      url: '/pages/records/records'
+    })
+  },
+
+  // 跳转到数据分析
+  goToAnalytics: function () {
+    wx.navigateTo({
+      url: '/pages/analytics/analytics'
     })
   },
 

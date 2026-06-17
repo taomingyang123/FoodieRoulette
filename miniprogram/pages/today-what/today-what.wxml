@@ -1,20 +1,68 @@
 <!--today-what.wxml - 今天吃什么-->
-<view class="container">
-  <!-- 大尺寸圆形卡片 -->
-  <view class="dish-card rounded-3xl shadow-card {{isAnimating ? 'card-exit' : 'card-enter'}}">
-    <image class="dish-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
-    <view class="dish-info">
-      <text class="dish-name">{{currentDish.name || '加载中...'}}</text>
-      <text class="dish-desc">{{currentDish.description}}</text>
-      <view class="dish-tags">
-        <text class="tag rounded-full" wx:for="{{currentDish.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+<view class="page-container">
+  <!-- 大气背景 -->
+  <view class="atmosphere">
+    <view class="atmo-gradient"></view>
+    <view class="atmo-blob atmo-blob--gold"></view>
+    <view class="atmo-blob atmo-blob--brown"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- Header -->
+    <view class="header-section">
+      <view class="header-title">
+        <text class="header-line header-line--amber">今天</text>
+        <text class="header-line header-line--dark">吃什么？</text>
       </view>
+      <text class="header-subtitle">让美味的直觉引导你</text>
+    </view>
+
+    <!-- 决策气泡卡片 -->
+    <view class="bubble-card glass-card shadow-soft">
+      <view class="bubble-inner">
+        <!-- 圆形食物图 -->
+        <view class="food-circle">
+          <image class="food-image" src="{{currentDish.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
+        </view>
+
+        <!-- 菜品信息 -->
+        <view class="meal-info">
+          <view class="flavor-tag">
+            <text class="flavor-text">{{currentDish.flavor || '美味 • 精选'}}</text>
+          </view>
+          <text class="meal-name">{{currentDish.name || '加载中...'}}</text>
+          <text class="meal-desc">{{currentDish.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 换一个灵感按钮 -->
+    <view class="refresh-btn {{isLoading ? 'loading' : ''}}" bindtap="refreshDish">
+      <text class="refresh-icon {{isLoading ? 'spin' : ''}}">🔄</text>
+      <text class="refresh-text">换一个灵感</text>
+    </view>
+
+    <!-- 每日语录 -->
+    <view class="daily-quote">
+      <text class="quote-text">"美好的食物，是治愈一切的良药。"</text>
+      <text class="quote-author">— Atelier Daily</text>
     </view>
   </view>
 
-  <!-- 换一个灵感按钮 -->
-  <view class="refresh-btn rounded-full {{isLoading ? 'loading' : ''}}" bindtap="refreshDish">
-    <text class="refresh-icon {{isLoading ? 'spin' : ''}}">🔄</text>
-    <text class="refresh-text">{{isLoading ? '换一个中...' : '换一个灵感'}}</text>
+  <!-- 底部导航 -->
+  <view class="bottom-nav glass-card">
+    <view class="nav-item" bindtap="goToHome">
+      <view class="nav-icon-badge nav-icon-badge--active">
+        <text class="nav-icon">🏠</text>
+      </view>
+      <text class="nav-label nav-label--active">HOME</text>
+    </view>
+    <view class="nav-item">
+      <view class="nav-icon-badge">
+        <text class="nav-icon">👤</text>
+      </view>
+      <text class="nav-label">PROFILE</text>
+    </view>
   </view>
 </view>
