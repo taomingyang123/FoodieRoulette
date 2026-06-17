@@ -1,0 +1,58 @@
+<!--organization-invite.wxml - 组织详情/邀请-->
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="top-nav">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <text class="nav-title">{{orgInfo.name || '组织详情'}}</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- 邀请码卡片 -->
+    <view class="invite-card glass-card shadow-soft">
+      <text class="invite-label">邀请码</text>
+      <text class="invite-code">{{orgInfo.invite_code || '------'}}</text>
+      <text class="invite-hint">分享邀请码给朋友，让他们加入你的组织</text>
+      <view class="invite-copy" bindtap="copyInviteCode">
+        <text class="invite-copy-text">复制邀请码</text>
+      </view>
+    </view>
+
+    <!-- 成员列表 -->
+    <view class="section-header">
+      <text class="section-title">成员 ({{members.length}})</text>
+    </view>
+
+    <view class="member-list">
+      <view class="member-item glass-card"
+            wx:for="{{members}}" wx:key="_id">
+        <view class="member-info">
+          <view class="member-avatar">
+            <text class="member-avatar-text">{{item.user_openid[0] || '?'}}</text>
+          </view>
+          <view class="member-text">
+            <text class="member-id">{{item.user_openid.substring(0, 8)}}...</text>
+            <text class="member-role">{{item.role === 'OWNER' ? '创建者' : '成员'}}</text>
+          </view>
+        </view>
+        <view class="member-remove" wx:if="{{myRole === 'OWNER' && item.role !== 'OWNER'}}"
+              catchtap="removeMember" data-openid="{{item.user_openid}}">
+          <text class="member-remove-text">移除</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出组织（非 OWNER） -->
+    <view class="leave-btn" wx:if="{{myRole !== 'OWNER'}}" bindtap="leaveOrg">
+      <text class="leave-btn-text">退出组织</text>
+    </view>
+
+    <!-- 删除组织（OWNER） -->
+    <view class="delete-btn" wx:if="{{myRole === 'OWNER'}}" bindtap="deleteOrg">
+      <text class="delete-btn-text">删除组织</text>
+    </view>
+  </view>
+</view>

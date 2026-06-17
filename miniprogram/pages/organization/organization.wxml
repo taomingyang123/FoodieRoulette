@@ -1,0 +1,65 @@
+<!--organization.wxml - 我的组织-->
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="top-nav">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <text class="nav-title">我的组织</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- 通过邀请码加入 -->
+    <view class="join-card glass-card">
+      <text class="join-label">通过邀请码加入</text>
+      <view class="join-input-row">
+        <view class="join-input">
+          <input class="join-input-text" placeholder="输入邀请码"
+                 value="{{inviteCode}}" bindinput="onInviteCodeInput" />
+        </view>
+        <view class="join-btn" bindtap="joinByCode">
+          <text class="join-btn-text">加入</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 组织列表 -->
+    <view class="org-list" wx:if="{{orgList.length > 0}}">
+      <view class="org-card glass-card shadow-soft"
+            wx:for="{{orgList}}" wx:key="_id"
+            bindtap="goToOrgDetail" data-id="{{item._id}}" data-role="{{item.my_role}}">
+        <view class="org-info">
+          <view class="org-avatar">
+            <text class="org-avatar-text">{{item.name[0]}}</text>
+          </view>
+          <view class="org-text">
+            <text class="org-name">{{item.name}}</text>
+            <text class="org-role">{{item.my_role === 'OWNER' ? '创建者' : '成员'}}</text>
+          </view>
+        </view>
+        <text class="org-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && orgList.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-title">还没有组织</text>
+      <text class="empty-desc">创建一个组织，邀请家人朋友一起点菜吧</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{isLoading}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="create-btn" bindtap="goToCreate">
+      <text class="create-btn-text">+ 创建新组织</text>
+    </view>
+  </view>
+</view>

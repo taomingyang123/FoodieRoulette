@@ -1,0 +1,40 @@
+<!--organization-create.wxml - 创建组织-->
+<view class="page-container">
+  <!-- 顶部导航 -->
+  <view class="top-nav">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-back-icon">‹</text>
+    </view>
+    <text class="nav-title">创建组织</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="main-content">
+    <!-- 表单 -->
+    <view class="form-card glass-card">
+      <view class="form-field">
+        <text class="form-label">组织名称</text>
+        <view class="form-input">
+          <input class="form-input-text" placeholder="例如：我的家"
+                 value="{{orgName}}" bindinput="onNameInput" />
+        </view>
+      </view>
+
+      <view class="form-field">
+        <text class="form-label">描述（可选）</text>
+        <view class="form-textarea">
+          <textarea class="form-textarea-text" placeholder="简单描述一下这个组织..."
+                    value="{{orgDesc}}" bindinput="onDescInput" maxlength="200" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-wrap">
+      <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="createOrg">
+        <text class="submit-text">{{isSubmitting ? '创建中...' : '创建组织'}}</text>
+      </view>
+    </view>
+  </view>
+</view>
