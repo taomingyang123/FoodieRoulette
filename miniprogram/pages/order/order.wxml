@@ -46,9 +46,9 @@
 
       <!-- 菜品列表 -->
       <view class="dish-list">
-        <view class="dish-item {{item.isSelected ? 'dish-item--selected' : ''}}"
+        <view class="dish-item anim-tap anim-fade-in {{item.isSelected ? 'dish-item--selected' : ''}}"
               wx:for="{{filteredDishes}}" wx:key="_id"
-              bindtap="toggleDish" data-id="{{item._id}}">
+              bindtap="toggleDish" data-id="{{item._id}}" style="animation-delay: {{index * 0.05}}s">
           <view class="dish-info">
             <text class="dish-name">{{item.name}}</text>
             <text class="dish-desc">{{item.description}}</text>
@@ -94,8 +94,8 @@
 
   <!-- 底部提交按钮 -->
   <view class="bottom-submit">
-    <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitOrder">
-      <text class="submit-btn-text">提交点菜单 ({{selectedDishes.length}})</text>
+    <view class="submit-btn anim-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitOrder">
+      <text class="submit-btn anim-btn-text">提交点菜单 ({{selectedDishes.length}})</text>
     </view>
   </view>
 </view>

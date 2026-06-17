@@ -58,7 +58,7 @@
 
   <!-- 底部操作 -->
   <view class="bottom-actions">
-    <view class="create-btn" bindtap="goToCreate">
+    <view class="create-btn anim-btn" bindtap="goToCreate">
       <text class="create-btn-text">+ 创建新组织</text>
     </view>
   </view>

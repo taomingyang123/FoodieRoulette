@@ -19,7 +19,7 @@
     </view>
 
     <!-- 决策气泡卡片 -->
-    <view class="bubble-card glass-card shadow-soft">
+    <view class="bubble-card glass-card shadow-soft anim-fade-in">
       <view class="bubble-inner">
         <!-- 圆形食物图 -->
         <view class="food-circle">
@@ -38,7 +38,7 @@
     </view>
 
     <!-- 换一个灵感按钮 -->
-    <view class="refresh-btn {{isLoading ? 'loading' : ''}}" bindtap="refreshDish">
+    <view class="refresh-btn anim-btn {{isLoading ? 'loading' : ''}}" bindtap="refreshDish">
       <text class="refresh-icon {{isLoading ? 'spin' : ''}}">🔄</text>
       <text class="refresh-text">换一个灵感</text>
     </view>

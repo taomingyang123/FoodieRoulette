@@ -88,7 +88,7 @@
 
     <!-- 提交按钮 -->
     <view class="submit-wrap">
-      <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitDish">
+      <view class="submit-btn anim-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="submitDish">
         <text class="submit-icon">✓</text>
         <text class="submit-text">{{isSubmitting ? '保存中...' : '保存至我的菜单'}}</text>
       </view>

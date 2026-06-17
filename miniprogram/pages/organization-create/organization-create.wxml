@@ -32,7 +32,7 @@
 
     <!-- 提交按钮 -->
     <view class="submit-wrap">
-      <view class="submit-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="createOrg">
+      <view class="submit-btn anim-btn {{isSubmitting ? 'submit-btn--disabled' : ''}}" bindtap="createOrg">
         <text class="submit-text">{{isSubmitting ? '创建中...' : '创建组织'}}</text>
       </view>
     </view>

@@ -22,7 +22,7 @@
 
       <!-- 菜单组 1 -->
       <view class="menu-group glass-card menu-card">
-        <view class="menu-item" bindtap="goToAnalytics">
+        <view class="menu-item anim-tap" bindtap="goToAnalytics">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--amber">
               <text class="menu-icon-text">📊</text>
@@ -32,7 +32,7 @@
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="goToOrg">
+        <view class="menu-item anim-tap" bindtap="goToOrg">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--amber">
               <text class="menu-icon-text">👥</text>
@@ -42,7 +42,7 @@
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="goToPrivateMenu">
+        <view class="menu-item anim-tap" bindtap="goToPrivateMenu">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--amber">
               <text class="menu-icon-text">🍴</text>
@@ -55,7 +55,7 @@
 
       <!-- 菜单组 2 -->
       <view class="menu-group glass-card menu-card">
-        <view class="menu-item" bindtap="goToRecords">
+        <view class="menu-item anim-tap" bindtap="goToRecords">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--amber">
               <text class="menu-icon-text">📋</text>
@@ -65,7 +65,7 @@
           <text class="menu-arrow">›</text>
         </view>
         <view class="menu-divider"></view>
-        <view class="menu-item" bindtap="goToDiary">
+        <view class="menu-item anim-tap" bindtap="goToDiary">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--amber">
               <text class="menu-icon-text">📝</text>
@@ -78,7 +78,7 @@
 
       <!-- 设置 -->
       <view class="menu-group glass-card menu-card">
-        <view class="menu-item" bindtap="goToSettings">
+        <view class="menu-item anim-tap" bindtap="goToSettings">
           <view class="menu-item-left">
             <view class="menu-icon menu-icon--gray">
               <text class="menu-icon-text">⚙️</text>

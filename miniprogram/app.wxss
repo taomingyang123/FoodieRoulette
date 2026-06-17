@@ -88,6 +88,122 @@ page {
   box-shadow: 0 16rpx 64rpx rgba(46, 47, 47, 0.06);
 }
 
+/* ============ 全局微动画 ============ */
+
+/* 卡片点击反馈 */
+.anim-tap {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.anim-tap:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+/* 按钮点击反馈 */
+.anim-btn {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.anim-btn:active {
+  transform: scale(0.96);
+}
+
+/* 列表项入场动画 */
+.anim-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 列表项逐个入场（配合 wx:for-index） */
+.anim-stagger {
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* 加载骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, var(--tag-bg) 25%, var(--line) 50%, var(--tag-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 16rpx;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 脉冲动画（用于通知/提醒） */
+.anim-pulse {
+  animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 旋转动画（用于加载） */
+.anim-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 弹跳动画（用于新消息提醒） */
+.anim-bounce {
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* 滑入动画（从右侧滑入，用于页面过渡） */
+.anim-slide-in {
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 渐隐动画（用于删除/消失） */
+.anim-fade-out {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
 /* ============ 深色模式 ============ */
 .page-container.dark-mode {
   --primary: #FF9800;

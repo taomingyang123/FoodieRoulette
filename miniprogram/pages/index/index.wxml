@@ -16,7 +16,7 @@
     <!-- Bento Decision Grid -->
     <view class="bento-grid">
       <!-- 大卡片 - 今天吃什么 -->
-      <view class="hero-card shadow-soft" bindtap="goToTodayWhat">
+      <view class="hero-card shadow-soft anim-tap" bindtap="goToTodayWhat">
         <image class="hero-card-bg" src="/images/placeholder.png" mode="aspectFill"></image>
         <view class="hero-card-overlay"></view>
         <view class="hero-card-content">
@@ -33,7 +33,7 @@
       </view>
 
       <!-- 小卡片 - 点菜 -->
-      <view class="action-card glass-card shadow-soft" bindtap="goToOrder">
+      <view class="action-card glass-card shadow-soft anim-tap" bindtap="goToOrder">
         <view class="action-card-icon action-card-icon--order">
           <text class="action-card-emoji">🍴</text>
         </view>
@@ -44,7 +44,7 @@
       </view>
 
       <!-- 小卡片 - 热门 -->
-      <view class="action-card glass-card shadow-soft" bindtap="goToPopular">
+      <view class="action-card glass-card shadow-soft anim-tap" bindtap="goToPopular">
         <view class="action-card-icon action-card-icon--popular">
           <text class="action-card-emoji">🔥</text>
         </view>
@@ -63,7 +63,7 @@
       </view>
 
       <view class="recommend-list">
-        <view class="recommend-item glass-card shadow-soft" wx:for="{{recommendations}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}">
+        <view class="recommend-item glass-card shadow-soft anim-tap anim-fade-in" wx:for="{{recommendations}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}" style="animation-delay: {{index * 0.1}}s">
           <image class="recommend-thumb" src="{{item.cover_image || '/images/placeholder.png'}}" mode="aspectFill"></image>
           <view class="recommend-info">
             <text class="recommend-name">{{item.name}}</text>

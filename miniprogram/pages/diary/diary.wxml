@@ -8,7 +8,7 @@
 
   <!-- 日记列表 -->
   <view class="diary-list" wx:if="{{diaryList.length > 0}}">
-    <view class="diary-card glass-card shadow-soft"
+    <view class="diary-card glass-card shadow-soft anim-tap anim-fade-in"
           wx:for="{{diaryList}}" wx:key="_id">
       <!-- 日记图片 -->
       <view class="diary-image-wrap" wx:if="{{item.image_url}}">
@@ -45,7 +45,7 @@
   </view>
 
   <!-- 新增按钮 -->
-  <view class="fab-btn" bindtap="goToAddDiary">
+  <view class="fab-btn anim-btn" bindtap="goToAddDiary">
     <text class="fab-icon">+</text>
   </view>
 
